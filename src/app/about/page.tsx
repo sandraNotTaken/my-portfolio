@@ -39,16 +39,16 @@ export default function AboutPage() {
           </p>
         </div>
 
-        {/* Soft Arched Portrait / Monogram Placeholder */}
+        {/* Soft Arched Monogram Medallion */}
         <div className="md:col-span-4 flex justify-center md:justify-end">
           <figure className="w-52 h-64 bg-paper-creamy/75 border border-ink/15 rounded-t-full rounded-b-sm p-5 flex flex-col items-center justify-center text-center shadow-paper-sm space-y-2">
             <div className="w-24 h-24 rounded-full border border-oxide/40 bg-paper-archive flex items-center justify-center">
-              <span className="font-serif italic text-3xl text-ink">S.O.</span>
+              <span className="font-serif italic text-3xl text-ink">E.S.</span>
             </div>
             <figcaption className="font-serif italic text-xs text-ink/60 pt-2 leading-relaxed">
-              Portrait Space
+              Esewi Sandra
               <span className="block font-sans not-italic text-[10px] text-ink/45">
-                [Editable photo placeholder]
+                Computer Engineering · UNIBEN
               </span>
             </figcaption>
           </figure>

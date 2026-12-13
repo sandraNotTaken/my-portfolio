@@ -130,7 +130,7 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                     className="text-oxide hover:underline block truncate text-xs font-mono"
                   >
-                    {PROFILE_DATA.contact.instagram.replace(/^https?:\/\/(www\.)?/, "")}
+                    {PROFILE_DATA.contact.instagram.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
                   </a>
                 </div>
               )}

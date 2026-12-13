@@ -192,6 +192,7 @@ export const PROFILE_DATA: ProfileData = {
     phone: "+234 904 415 4672",
     github: "https://github.com/sandraNotTaken",
     linkedin: "https://www.linkedin.com/in/esewi-sandra-8bb433319/",
+    instagram: "https://www.instagram.com/sandra.esewi/",
     locationNote: "Computer Engineering, University of Benin (UNIBEN) · Nigeria",
   },
 };

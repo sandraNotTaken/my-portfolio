@@ -248,7 +248,7 @@ export const StudioDeskSvg: React.FC = () => {
             fill="#292820"
             letterSpacing="0.04em"
           >
-            S.O.
+            E.S.
           </text>
           <text
             x="230"
