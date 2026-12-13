@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { InteractiveHotspotOverlay, HotspotItem } from "@/components/ui/InteractiveHotspot";
 
 const STUDIO_HOTSPOTS: HotspotItem[] = [
@@ -12,7 +12,7 @@ const STUDIO_HOTSPOTS: HotspotItem[] = [
     title: "Personal Monogram & Study",
     code: "Note i · Studio",
     annotation:
-      "A quiet space for Sandra Osarugue’s software work, datasets, and questions—shaped more like a personal notebook than a formal showcase.",
+      "A quiet space for Esewi Osarugue Sandra’s software work, datasets, and questions—shaped more like a personal notebook than a formal showcase.",
   },
   {
     id: "botanical-craft",
@@ -36,6 +36,7 @@ const STUDIO_HOTSPOTS: HotspotItem[] = [
 
 export const StudioDeskSvg: React.FC = () => {
   const [selectedHotspot, setSelectedHotspot] = useState<string | null>(null);
+  const prefersReduced = useReducedMotion();
 
   const drawVariant: Variants = {
     hidden: { pathLength: 0, opacity: 0 },
@@ -50,15 +51,15 @@ export const StudioDeskSvg: React.FC = () => {
   };
 
   return (
-    <div className="relative w-full max-w-lg mx-auto">
+    <div className="relative w-full max-w-md mx-auto">
       {/* Soft arched studio frame */}
-      <div className="relative aspect-[4/5] bg-paper-creamy/65 border border-ink/15 rounded-t-full rounded-b-sm p-6 sm:p-8 shadow-paper-sm overflow-hidden">
+      <div className="relative aspect-[4/4.6] bg-paper-creamy/65 border border-ink/15 rounded-t-full rounded-b-sm p-6 sm:p-8 shadow-paper-sm overflow-hidden">
         <svg
           viewBox="0 0 460 560"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className="w-full h-full select-none"
-          aria-label="Botanical and geometric ink illustration with Sandra Osarugue monogram"
+          aria-label="Botanical and geometric ink illustration with Esewi Osarugue Sandra monogram"
         >
           {/* Inner Arch Frame */}
           <motion.path
@@ -102,8 +103,21 @@ export const StudioDeskSvg: React.FC = () => {
             strokeDasharray="4 4"
             variants={drawVariant}
             initial="hidden"
-            animate="visible"
-            custom={1.3}
+            animate={
+              prefersReduced
+                ? "visible"
+                : {
+                    pathLength: 1,
+                    opacity: 1,
+                    rotate: 360,
+                    transition: {
+                      pathLength: { delay: 1.3 * 0.16, duration: 1.9, ease: [0.22, 1, 0.36, 1] },
+                      opacity: { delay: 1.3 * 0.16, duration: 0.7 },
+                      rotate: { duration: 48, repeat: Infinity, ease: "linear" },
+                    },
+                  }
+            }
+            style={{ transformOrigin: "230px 225px" }}
           />
           <motion.ellipse
             cx="230"
@@ -120,37 +134,53 @@ export const StudioDeskSvg: React.FC = () => {
           />
 
           {/* Delicate Botanical Olive Sprig sweeping up the left */}
-          <motion.path
-            d="M 92 475 C 102 410, 125 350, 148 285 C 160 250, 168 215, 165 182"
-            stroke="#777D60"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-            variants={drawVariant}
-            initial="hidden"
-            animate="visible"
-            custom={2}
-          />
-          {/* Leaves along the stem */}
-          {[
-            "M 110 412 C 88 398, 86 376, 108 380 C 118 382, 118 400, 110 412 Z",
-            "M 122 365 C 145 352, 152 332, 132 336 C 122 338, 120 352, 122 365 Z",
-            "M 136 320 C 112 308, 110 286, 132 292 C 142 295, 142 308, 136 320 Z",
-            "M 150 272 C 174 260, 180 240, 158 244 C 148 246, 148 260, 150 272 Z",
-            "M 160 226 C 138 214, 138 194, 158 200 C 166 202, 166 215, 160 226 Z",
-            "M 165 184 C 158 164, 168 150, 178 164 C 182 170, 174 180, 165 184 Z",
-          ].map((d, i) => (
+          <motion.g
+            animate={
+              prefersReduced
+                ? undefined
+                : {
+                    rotate: [-0.9, 0.9, -0.9],
+                  }
+            }
+            transition={{
+              duration: 7.5,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            style={{ transformOrigin: "92px 475px" }}
+          >
             <motion.path
-              key={i}
-              d={d}
+              d="M 92 475 C 102 410, 125 350, 148 285 C 160 250, 168 215, 165 182"
               stroke="#777D60"
-              strokeWidth="1"
-              fill="rgba(119,125,96,0.12)"
+              strokeWidth="1.4"
+              strokeLinecap="round"
               variants={drawVariant}
               initial="hidden"
               animate="visible"
-              custom={2.2 + i * 0.25}
+              custom={2}
             />
-          ))}
+            {/* Leaves along the stem */}
+            {[
+              "M 110 412 C 88 398, 86 376, 108 380 C 118 382, 118 400, 110 412 Z",
+              "M 122 365 C 145 352, 152 332, 132 336 C 122 338, 120 352, 122 365 Z",
+              "M 136 320 C 112 308, 110 286, 132 292 C 142 295, 142 308, 136 320 Z",
+              "M 150 272 C 174 260, 180 240, 158 244 C 148 246, 148 260, 150 272 Z",
+              "M 160 226 C 138 214, 138 194, 158 200 C 166 202, 166 215, 160 226 Z",
+              "M 165 184 C 158 164, 168 150, 178 164 C 182 170, 174 180, 165 184 Z",
+            ].map((d, i) => (
+              <motion.path
+                key={i}
+                d={d}
+                stroke="#777D60"
+                strokeWidth="1"
+                fill="rgba(119,125,96,0.12)"
+                variants={drawVariant}
+                initial="hidden"
+                animate="visible"
+                custom={2.2 + i * 0.25}
+              />
+            ))}
+          </motion.g>
 
           {/* Fine Botanical Accent on Right Bottom */}
           <motion.path

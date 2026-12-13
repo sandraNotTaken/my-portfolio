@@ -197,6 +197,14 @@ export const PROJECTS: Project[] = [
     links: {
       github: "https://github.com/sandraNotTaken/x-intent-engine",
     },
+    screenshots: [
+      {
+        src: "/projects/intentx-x-intent-engine/strategy-desk.jpg",
+        alt: "IntentX Protocol Strategy Execution Desk showing natural-language strategy editor, preset prompts, Execution Telemetry Logs, Active Strategies Board, and X Layer Testnet indicator",
+        caption:
+          "Strategy Execution Desk — natural-language strategy editor, preset policy prompts, execution telemetry logs, and X Layer testnet status.",
+      },
+    ],
     highlights: [
       "Built for the BuildX AI Season Hackathon, 2026, leading full technical development.",
       "Interprets plain-English user goals with Gemini API and maps them to structured smart-contract actions.",

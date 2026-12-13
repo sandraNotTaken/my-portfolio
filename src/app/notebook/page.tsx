@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import { NOTEBOOK_ENTRIES } from "@/data/notebook";
 import { TechnicalBadge } from "@/components/ui/TechnicalBadge";
 import { ReservoirStrataSvg } from "@/components/scientific-illustrations/ReservoirStrataSvg";
@@ -107,7 +108,16 @@ export default function NotebookPage() {
         </aside>
 
         {/* Editorial Essay Body */}
-        <article className="lg:col-span-8 bg-paper-creamy/75 border border-ink/12 rounded-sm p-6 sm:p-10 lg:p-12 shadow-paper-sm space-y-8">
+        <article className="lg:col-span-8 bg-paper-creamy/75 border border-ink/12 rounded-sm p-6 sm:p-10 lg:p-12 shadow-paper-sm">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeEntry.slug}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-8"
+            >
           <header className="border-b border-rule/70 pb-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <TechnicalBadge variant="olive" size="md">
@@ -215,6 +225,8 @@ export default function NotebookPage() {
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </footer>
+            </motion.div>
+          </AnimatePresence>
         </article>
       </div>
     </div>

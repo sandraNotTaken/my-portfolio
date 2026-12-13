@@ -54,7 +54,7 @@ export default function ContactPage() {
           Say Hello
         </h1>
         <p className="text-sm sm:text-base text-ink/75 font-sans max-w-2xl leading-relaxed">
-          {PROFILE_DATA.seekingNote} If you want to talk about backend software engineering, applied AI, or internship opportunities, feel free to write.
+          If you would like to talk about backend engineering, applied AI, collaborations, or internship opportunities, feel free to write.
         </p>
       </header>
 
@@ -149,7 +149,7 @@ export default function ContactPage() {
           <div className="bg-paper-creamy/45 border border-ink/12 p-4 rounded-sm flex items-start gap-3 text-xs font-sans text-ink/75">
             <Info className="w-4 h-4 text-oxide shrink-0 mt-0.5" />
             <p className="leading-relaxed">
-              This form validates your note locally and opens your email client rather than pretending a message was sent—no backend mail service is connected yet.
+              Write your note here to open a prefilled draft in your email app, or reach out directly via email, GitHub, LinkedIn, or Instagram.
             </p>
           </div>
         </div>
@@ -261,10 +261,10 @@ export default function ContactPage() {
             <div className="mt-6 p-5 bg-olive-faint/55 border border-olive-border/60 rounded-sm space-y-3">
               <div className="flex items-center gap-2 font-sans text-xs text-olive font-medium">
                 <CheckCircle2 className="w-4 h-4" />
-                <span>Your note looks complete — ready to send via your email app</span>
+                <span>Ready to send</span>
               </div>
               <p className="text-xs font-sans text-ink/75 leading-relaxed">
-                Since no backend mail server is connected yet, nothing has been transmitted automatically. Click below to open this draft in your email client:
+                Your note is formatted and ready. Click below to open it in your email app and send it directly to {PROFILE_DATA.contact.email}.
               </p>
               <a
                 href={`mailto:${PROFILE_DATA.contact.email}?subject=${encodeURIComponent(

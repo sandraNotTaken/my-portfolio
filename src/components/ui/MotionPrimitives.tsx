@@ -141,3 +141,83 @@ export const MarginaliaNote: React.FC<MarginaliaNoteProps> = ({
     </aside>
   );
 };
+
+export const HeroStagger: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+}> = ({ children, className = "" }) => {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      initial="hidden"
+      animate="visible"
+      variants={{
+        hidden: {},
+        visible: {
+          transition: {
+            staggerChildren: 0.08,
+          },
+        },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+export const HeroItem: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+}> = ({ children, className = "" }) => {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      variants={{
+        hidden: { opacity: 0, y: 10 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: {
+            duration: 0.55,
+            ease: [0.22, 1, 0.36, 1],
+          },
+        },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+export const InkRule: React.FC<{ className?: string }> = ({
+  className = "",
+}) => {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <div className={`h-px w-full bg-rule/70 ${className}`} />;
+  }
+
+  return (
+    <motion.div
+      initial={{ scaleX: 0, opacity: 0.3 }}
+      whileInView={{ scaleX: 1, opacity: 1 }}
+      viewport={{ once: true, amount: 0.8 }}
+      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+      style={{ transformOrigin: "left" }}
+      className={`h-px w-full bg-rule/70 ${className}`}
+    />
+  );
+};

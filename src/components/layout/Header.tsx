@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -56,7 +57,11 @@ export const Header: React.FC = () => {
                 >
                   <span>{item.label}</span>
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-oxide/80 rounded-full" />
+                    <motion.span
+                      layoutId="nav-underline"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-oxide/80 rounded-full"
+                    />
                   )}
                 </Link>
               );

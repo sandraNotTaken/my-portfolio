@@ -10,37 +10,44 @@ import {
   ScrollReveal,
   ParallaxLayer,
   MarginaliaNote,
+  HeroStagger,
+  HeroItem,
+  InkRule,
 } from "@/components/ui/MotionPrimitives";
 
 export default function HomePage() {
   return (
-    <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-20 space-y-28 sm:space-y-36">
+    <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-16 sm:pt-10 sm:pb-20 space-y-24 sm:space-y-28">
       {/* =========================================================================
           HERO: Calm Personal Introduction & Botanical Studio Plate
       ========================================================================= */}
-      <section className="pt-2 sm:pt-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+      <section>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column */}
-          <div className="lg:col-span-6 space-y-7">
-            <p className="font-serif italic text-base text-oxide">
-              Computer Engineering · University of Benin
-            </p>
+          <HeroStagger className="lg:col-span-6 space-y-6 lg:pt-6">
+            <HeroItem>
+              <p className="font-serif italic text-base text-oxide">
+                Computer Engineering · University of Benin
+              </p>
+            </HeroItem>
 
-            <div className="space-y-3">
-              <h1 className="font-serif text-5xl sm:text-6xl font-normal tracking-tight text-ink leading-[1.05]">
-                Sandra Osarugue
+            <HeroItem className="space-y-3">
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-normal tracking-tight text-ink leading-[1.06]">
+                {PROFILE_DATA.fullName}
               </h1>
               <p className="font-serif text-xl sm:text-2xl text-ink/75 italic font-normal leading-snug">
                 {PROFILE_DATA.bio.heroStatement}
               </p>
-            </div>
+            </HeroItem>
 
-            <p className="text-base text-ink/75 font-sans leading-relaxed max-w-xl">
-              {PROFILE_DATA.bio.summary}
-            </p>
+            <HeroItem>
+              <p className="text-base text-ink/75 font-sans leading-relaxed max-w-xl">
+                {PROFILE_DATA.bio.summary}
+              </p>
+            </HeroItem>
 
             {/* Quiet Calls to Action */}
-            <div className="flex flex-wrap items-center gap-5 pt-2">
+            <HeroItem className="flex flex-wrap items-center gap-5 pt-2">
               <Link
                 href="/projects"
                 className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-paper-archive hover:bg-oxide font-sans text-sm transition-colors shadow-paper-sm rounded-sm focus:outline-none focus:ring-2 focus:ring-oxide"
@@ -60,21 +67,21 @@ export default function HomePage() {
               >
                 <span>About Me</span>
               </Link>
-            </div>
+            </HeroItem>
 
-            <div className="pt-4 max-w-lg">
+            <HeroItem className="pt-3 max-w-lg">
               <MarginaliaNote
                 code="A quiet note"
                 title="What lives in this space"
                 summary="Works in progress, honest experiments, and notes along the way."
                 details="Rather than polishing away what is unfinished, I keep this portfolio like an open studio journal—showing what works today, what is still being explored, and the questions behind each build."
               />
-            </div>
-          </div>
+            </HeroItem>
+          </HeroStagger>
 
           {/* Right Column: Soft Personal Monogram & Botanical Ink Sketch */}
           <div className="lg:col-span-6">
-            <ParallaxLayer offset={14}>
+            <ParallaxLayer offset={12}>
               <StudioDeskSvg />
             </ParallaxLayer>
           </div>
@@ -85,7 +92,8 @@ export default function HomePage() {
           SELECTED PROJECTS
       ========================================================================= */}
       <ScrollReveal>
-        <section className="space-y-10 pt-10 border-t border-rule/70">
+        <InkRule className="mb-10" />
+        <section className="space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5">
               <span className="font-serif italic text-sm text-oxide block">
@@ -119,7 +127,8 @@ export default function HomePage() {
           CURIOSITIES & INTERESTS
       ========================================================================= */}
       <ScrollReveal>
-        <section className="pt-10 border-t border-rule/70 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <InkRule className="mb-10" />
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-4 space-y-2">
             <span className="font-serif italic text-sm text-olive block">
               Curiosities
@@ -159,7 +168,8 @@ export default function HomePage() {
           FROM THE NOTEBOOK
       ========================================================================= */}
       <ScrollReveal>
-        <section className="space-y-10 pt-10 border-t border-rule/70">
+        <InkRule className="mb-10" />
+        <section className="space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5">
               <span className="font-serif italic text-sm text-oxide block">
@@ -219,7 +229,8 @@ export default function HomePage() {
           ABOUT & CONTACT INVITATION
       ========================================================================= */}
       <ScrollReveal>
-        <section className="pt-12 border-t border-rule/70">
+        <InkRule className="mb-12" />
+        <section>
           <div className="bg-paper-creamy/55 border border-ink/12 rounded-sm p-8 sm:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-8 space-y-3">
               <span className="font-serif italic text-sm text-olive block">

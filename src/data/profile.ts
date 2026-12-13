@@ -55,7 +55,7 @@ export interface ProfileData {
 }
 
 export const PROFILE_DATA: ProfileData = {
-  name: "Sandra Osarugue",
+  name: "Esewi Sandra",
   fullName: "Esewi Osarugue Sandra",
   field: "Computer Engineering",
   degree: "B.Eng. in Computer Engineering · Final Year (2023–2027 Expected)",
@@ -63,7 +63,7 @@ export const PROFILE_DATA: ProfileData = {
   universityFull: "University of Benin",
   location: "Nigeria",
   seekingNote:
-    "Seeking a paid remote software engineering internship, with a focus on backend development and applied AI.",
+    "Open to software engineering internships and collaborations in backend development and applied AI.",
   interests: [
     {
       title: "Backend & Full-Stack Software Engineering",
