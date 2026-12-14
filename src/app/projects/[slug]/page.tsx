@@ -2,7 +2,7 @@ import React from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ExternalLink, GitBranch, Globe, FileText, Lock, CheckCircle2, Clock, CircleDashed, ImageIcon } from "lucide-react";
+import { ArrowLeft, ExternalLink, GitBranch, Globe, FileText, Lock, CheckCircle2, Clock, CircleDashed } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import { TechnicalBadge } from "@/components/ui/TechnicalBadge";
 import { ReservoirStrataSvg } from "@/components/scientific-illustrations/ReservoirStrataSvg";
@@ -239,78 +239,53 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       </ScrollReveal>
 
       {/* Screenshots & Visual Captures */}
-      <ScrollReveal>
-        <section className="border-t border-rule/70 pt-10 space-y-4">
-          <span className="font-serif italic text-sm text-oxide block">
-            Visual evidence
-          </span>
-          <h2 className="font-serif text-3xl text-ink font-normal">
-            Screenshots &amp; Captures
-          </h2>
-          {project.screenshots && project.screenshots.length > 0 ? (
-            <>
-              <p className="text-sm text-ink/70 font-sans max-w-2xl">
-                Captured directly from the working {project.title} interface.
-              </p>
-              <div
-                className={`grid grid-cols-1 ${
-                  project.screenshots.length > 1 ? "md:grid-cols-2" : ""
-                } gap-6 pt-2`}
-              >
-                {project.screenshots.map((shot, idx) => (
-                  <figure
-                    key={idx}
-                    className={`bg-paper-creamy/65 border border-ink/15 rounded-sm p-3 sm:p-4 space-y-3 shadow-paper-sm ${
-                      project.screenshots &&
-                      project.screenshots.length === 3 &&
-                      idx === 0
-                        ? "md:col-span-2"
-                        : ""
-                    }`}
-                  >
-                    <div className="overflow-hidden rounded-sm border border-ink/15 bg-paper-creamy">
-                      <Image
-                        src={shot.src}
-                        alt={shot.alt}
-                        width={1024}
-                        height={520}
-                        sizes="(max-width: 768px) 100vw, 800px"
-                        className="w-full h-auto block"
-                      />
-                    </div>
-                    <figcaption className="font-serif italic text-xs text-ink/70 pt-1">
-                      {shot.caption}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </>
-          ) : (
-            <>
-              <p className="text-sm text-ink/70 font-sans max-w-2xl">
-                Space reserved for genuine interface captures and charts as this project grows—no mock screenshots are placed here.
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-                {[1, 2].map((slot) => (
-                  <figure
-                    key={slot}
-                    className="aspect-[16/10] border border-dashed border-ink/20 bg-paper-creamy/45 rounded-sm p-6 flex flex-col items-center justify-center text-center space-y-2"
-                  >
-                    <ImageIcon className="w-5 h-5 text-ink/35" aria-hidden="true" />
-                    <figcaption className="font-serif italic text-sm text-oxide">
-                      Capture {slot} [Editable Screenshot Placeholder]
-                    </figcaption>
-                    <p className="font-sans text-xs text-ink/55 max-w-xs leading-relaxed">
-                      Add a real screenshot or plot for {project.title} under{" "}
-                      <code className="font-mono text-[10px]">public/projects/{project.slug}/</code>.
-                    </p>
-                  </figure>
-                ))}
-              </div>
-            </>
-          )}
-        </section>
-      </ScrollReveal>
+      {project.screenshots && project.screenshots.length > 0 && (
+        <ScrollReveal>
+          <section className="border-t border-rule/70 pt-10 space-y-4">
+            <span className="font-serif italic text-sm text-oxide block">
+              Visual evidence
+            </span>
+            <h2 className="font-serif text-3xl text-ink font-normal">
+              Screenshots &amp; Captures
+            </h2>
+            <p className="text-sm text-ink/70 font-sans max-w-2xl">
+              Captured directly from the working {project.title} interface.
+            </p>
+            <div
+              className={`grid grid-cols-1 ${
+                project.screenshots.length > 1 ? "md:grid-cols-2" : ""
+              } gap-6 pt-2`}
+            >
+              {project.screenshots.map((shot, idx) => (
+                <figure
+                  key={idx}
+                  className={`bg-paper-creamy/65 border border-ink/15 rounded-sm p-3 sm:p-4 space-y-3 shadow-paper-sm ${
+                    project.screenshots &&
+                    project.screenshots.length === 3 &&
+                    idx === 0
+                      ? "md:col-span-2"
+                      : ""
+                  }`}
+                >
+                  <div className="overflow-hidden rounded-sm border border-ink/15 bg-paper-creamy">
+                    <Image
+                      src={shot.src}
+                      alt={shot.alt}
+                      width={1024}
+                      height={520}
+                      sizes="(max-width: 768px) 100vw, 800px"
+                      className="w-full h-auto block"
+                    />
+                  </div>
+                  <figcaption className="font-serif italic text-xs text-ink/70 pt-1">
+                    {shot.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        </ScrollReveal>
+      )}
 
       {/* Tools Used */}
       <ScrollReveal>
