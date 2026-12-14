@@ -2,7 +2,21 @@
 
 import React, { useState } from "react";
 import { PROFILE_DATA } from "@/data/profile";
-import { Send, Mail, Phone, MapPin, GitBranch, Briefcase, AtSign, AlertCircle, CheckCircle2, Info } from "lucide-react";
+import {
+  Send,
+  Mail,
+  Phone,
+  MapPin,
+  GitBranch,
+  Briefcase,
+  AtSign,
+  Copy,
+  Check,
+  ExternalLink,
+  AlertCircle,
+  CheckCircle2,
+  Info,
+} from "lucide-react";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -14,6 +28,31 @@ export default function ContactPage() {
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "validated">("idle");
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedDraft, setCopiedDraft] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard?.writeText(PROFILE_DATA.contact.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Clipboard API unavailable in restricted contexts
+    }
+  };
+
+  const formattedDraftBody = `From: ${formData.name} (${formData.email})\n\n${formData.message}`;
+
+  const handleCopyDraft = async () => {
+    const fullDraft = `To: ${PROFILE_DATA.contact.email}\nSubject: ${formData.subject}\n\n${formattedDraftBody}`;
+    try {
+      await navigator.clipboard?.writeText(fullDraft);
+      setCopiedDraft(true);
+      setTimeout(() => setCopiedDraft(false), 2000);
+    } catch {
+      // Clipboard API unavailable in restricted contexts
+    }
+  };
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
@@ -43,6 +82,16 @@ export default function ContactPage() {
     }
   };
 
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    PROFILE_DATA.contact.email
+  )}&su=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(
+    formattedDraftBody
+  )}`;
+
+  const mailtoUrl = `mailto:${PROFILE_DATA.contact.email}?subject=${encodeURIComponent(
+    formData.subject
+  )}&body=${encodeURIComponent(formattedDraftBody)}`;
+
   return (
     <div className="max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-14">
       {/* Header */}
@@ -71,12 +120,32 @@ export default function ContactPage() {
                 <span className="text-xs text-ink/55 flex items-center gap-1.5">
                   <Mail className="w-3.5 h-3.5 text-oxide" /> Email
                 </span>
-                <a
-                  href={`mailto:${PROFILE_DATA.contact.email}`}
-                  className="text-ink hover:text-oxide font-medium block text-xs font-mono"
-                >
-                  {PROFILE_DATA.contact.email}
-                </a>
+                <div className="flex items-center justify-between gap-2">
+                  <a
+                    href={`mailto:${PROFILE_DATA.contact.email}`}
+                    className="text-ink hover:text-oxide font-medium block text-xs font-mono truncate"
+                  >
+                    {PROFILE_DATA.contact.email}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-sans text-ink/70 hover:text-oxide border border-ink/15 hover:border-oxide rounded-sm transition-colors shrink-0"
+                    aria-label="Copy email address"
+                  >
+                    {copiedEmail ? (
+                      <>
+                        <Check className="w-3 h-3 text-olive" />
+                        <span className="text-olive">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3 h-3" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
 
               <div className="space-y-1 pt-3 border-t border-rule/50">
@@ -149,7 +218,7 @@ export default function ContactPage() {
           <div className="bg-paper-creamy/45 border border-ink/12 p-4 rounded-sm flex items-start gap-3 text-xs font-sans text-ink/75">
             <Info className="w-4 h-4 text-oxide shrink-0 mt-0.5" />
             <p className="leading-relaxed">
-              Write your note here to open a prefilled draft in your email app, or reach out directly via email, GitHub, LinkedIn, or Instagram.
+              Write your note here to open a prefilled draft in Gmail, copy the message to any email app, or reach out directly via the links above.
             </p>
           </div>
         </div>
@@ -160,7 +229,7 @@ export default function ContactPage() {
             Write a note
           </h2>
           <p className="font-sans text-xs text-ink/60 mb-6 border-b border-rule/60 pb-4">
-            Every field below is checked before opening your mail app.
+            Every field below is checked before preparing your email draft.
           </p>
 
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -258,25 +327,49 @@ export default function ContactPage() {
           </form>
 
           {status === "validated" && (
-            <div className="mt-6 p-5 bg-olive-faint/55 border border-olive-border/60 rounded-sm space-y-3">
+            <div className="mt-6 p-5 bg-olive-faint/55 border border-olive-border/60 rounded-sm space-y-3.5">
               <div className="flex items-center gap-2 font-sans text-xs text-olive font-medium">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>Ready to send</span>
               </div>
               <p className="text-xs font-sans text-ink/75 leading-relaxed">
-                Your note is formatted and ready. Click below to open it in your email app and send it directly to {PROFILE_DATA.contact.email}.
+                Your note is formatted and ready. Open it in Gmail, copy the full message, or launch your default mail app to send it to {PROFILE_DATA.contact.email}.
               </p>
-              <a
-                href={`mailto:${PROFILE_DATA.contact.email}?subject=${encodeURIComponent(
-                  formData.subject
-                )}&body=${encodeURIComponent(
-                  `From: ${formData.name} (${formData.email})\n\n${formData.message}`
-                )}`}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-olive text-paper-archive font-sans text-xs rounded-sm hover:bg-olive-hover transition-colors"
-              >
-                <Mail className="w-3.5 h-3.5" />
-                <span>Open in Email Client</span>
-              </a>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href={gmailComposeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-olive text-paper-archive font-sans text-xs rounded-sm hover:bg-olive-hover transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>Open in Gmail</span>
+                  <ExternalLink className="w-3 h-3 opacity-80" />
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyDraft}
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-paper-creamy text-ink border border-ink/20 hover:border-oxide font-sans text-xs rounded-sm transition-colors"
+                >
+                  {copiedDraft ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-olive" />
+                      <span className="text-olive font-medium">Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copy Message</span>
+                    </>
+                  )}
+                </button>
+                <a
+                  href={mailtoUrl}
+                  className="text-xs font-sans text-ink/65 hover:text-oxide underline underline-offset-2"
+                >
+                  Default mail app
+                </a>
+              </div>
             </div>
           )}
         </div>
