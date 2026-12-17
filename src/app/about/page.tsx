@@ -62,7 +62,7 @@ export default function AboutPage() {
             Perspective
           </span>
           <h2 className="font-serif text-3xl text-ink font-normal">
-            How I approach building
+            How I like to build
           </h2>
         </div>
 
@@ -119,7 +119,6 @@ export default function AboutPage() {
                 <span className="font-serif italic text-sm text-oxide">
                   {edu.period}
                 </span>
-                <TechnicalBadge variant="olive">CGPA: {edu.cgpa}</TechnicalBadge>
               </div>
 
               <h3 className="font-serif text-2xl text-ink font-medium flex items-center gap-2">
@@ -208,7 +207,7 @@ export default function AboutPage() {
             Skills I Work With
           </h2>
           <p className="text-xs font-sans text-ink/65">
-            Select a category to see how these tools appear across my projects.
+            Pick a category to see the tools I use across my projects.
           </p>
         </div>
 
@@ -343,10 +342,10 @@ export default function AboutPage() {
             <span>Currently learning</span>
           </div>
           <h3 className="font-serif text-2xl text-ink font-normal">
-            Deepening my craft in backend engineering, automated testing, and applied AI
+            Backend engineering, automated testing, and applied AI
           </h3>
           <p className="text-sm text-ink/75 font-sans leading-relaxed">
-            Right now I am building out Synapse’s full learning flow, completing Google sign-in, and looking for a paid remote software engineering internship where I can contribute and keep growing.
+            Right now I am finishing Synapse&apos;s study features, working on Google sign-in, and continuing my exploration of the Volve dataset and automated browser testing.
           </p>
         </div>
 

@@ -92,7 +92,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             href={`/projects/${project.slug}`}
             className="inline-flex items-center gap-1.5 font-sans text-xs font-medium text-ink/85 group-hover:text-oxide transition-colors"
           >
-            <span>Read story</span>
+            <span>View project</span>
             <ArrowUpRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </Link>
         </div>

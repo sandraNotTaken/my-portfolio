@@ -25,28 +25,28 @@ export const NOTEBOOK_ENTRIES: NotebookEntry[] = [
   {
     slug: "mathematical-mechanics-sm2-spaced-repetition",
     entryNo: "Note I",
-    title: "Thinking Through Spaced Repetition and the SM-2 Algorithm",
-    subtitle: "How a simple recurrence formula helps memory stay steady over time",
+    title: "Notes on Spaced Repetition and the SM-2 Algorithm",
+    subtitle: "How a small recurrence formula schedules card reviews",
     category: "Applied Mathematics",
     date: "October 2026",
     readTime: "5 min read",
     abstract:
-      "A closer look at Piotr Woźniak’s SM-2 spaced-repetition formula—why response grades shift the Easiness Factor, and why keeping a floor at 1.3 keeps difficult cards from getting stuck.",
+      "A look at Piotr Woźniak's SM-2 formula, how recall ratings adjust the Easiness Factor, and why clamping it at 1.3 stops hard cards from getting stuck.",
     relatedProjectSlug: "synapse-learning-platform",
     tags: ["Algorithms", "Learning", "SM-2", "TypeScript"],
     content: [
       {
         heading: "Why spaced timing matters",
         paragraphs: [
-          "Most of what we read fades quickly if we never revisit it. What makes spaced repetition feel almost gentle is its core idea: you don't need to review everything every day—just right before it slips away.",
-          "Piotr Woźniak designed SM-2 in 1987 to estimate those review gaps with simple arithmetic rather than heavy computation.",
+          "Most study material fades quickly if you never come back to it. Spaced repetition relies on a practical idea: instead of reviewing everything every day, you schedule each card right before you are likely to forget it.",
+          "Piotr Woźniak introduced SM-2 in 1987 to compute those review intervals with simple arithmetic rather than heavy models.",
         ],
-        annotation: "A review at the moment of near-forgetting strengthens retention far more than passive rereading.",
+        annotation: "Reviewing right before forgetting strengthens recall much more than rereading notes.",
       },
       {
         heading: "How the Easiness Factor adjusts",
         paragraphs: [
-          "After each review, a learner rates how clearly they recalled the answer on a scale from 0 to 5. That single number nudges the card's Easiness Factor (EF) upward for effortless recall, or downward when a card feels stubborn.",
+          "After answering a card, you rate how well you remembered it from 0 to 5. That rating nudges the card's Easiness Factor (EF) up when recall is easy or down when the card keeps tripping you up.",
         ],
         codeSnippet: {
           language: "typescript",
@@ -58,16 +58,16 @@ export const NOTEBOOK_ENTRIES: NotebookEntry[] = [
   const delta = 0.1 - (5 - clampedQ) * (0.08 + (5 - clampedQ) * 0.02);
   const updatedEF = oldEF + delta;
 
-  // Keep EF at or above 1.3 so intervals still grow gently
+  // Keep EF at or above 1.3 so intervals still grow
   return Math.max(1.3, Number(updatedEF.toFixed(3)));
 }`,
         },
-        annotation: "Bounding EF at 1.3 stops difficult cards from collapsing into endless daily repetition.",
+        annotation: "Clamping EF at 1.3 prevents difficult cards from collapsing into endless daily repeats.",
       },
       {
-        heading: "Bringing it into Synapse",
+        heading: "Using it in Synapse",
         paragraphs: [
-          "Inside Synapse, the interesting engineering part isn't just the math—it's handling user timezones cleanly in PostgreSQL and making sure the study screen feels calm enough that you actually want to return tomorrow.",
+          "In Synapse, the formula itself is the easy part. The trickier engineering work is handling user timezones consistently in PostgreSQL and keeping the review screen fast to work through.",
         ],
       },
     ],
@@ -75,28 +75,28 @@ export const NOTEBOOK_ENTRIES: NotebookEntry[] = [
   {
     slug: "handling-sensor-anomalies-in-petroleum-records",
     entryNo: "Note II",
-    title: "Reading Quiet Gaps in Real-World Sensor Logs",
-    subtitle: "Lessons from exploring the Volve oilfield production dataset",
+    title: "Handling Zeroes and Gaps in Real Sensor Logs",
+    subtitle: "Notes from cleaning the Volve oilfield production dataset",
     category: "Data Engineering",
     date: "November 2026",
     readTime: "6 min read",
     abstract:
-      "Why zeroes in industrial records don't always mean missing data—and how simple boolean masks in NumPy preserve what actually happened in the field.",
+      "Why zeroes in industrial logs do not always mean missing data, and how NumPy boolean masks keep shut-in periods separate from sensor dropouts.",
     relatedProjectSlug: "volve-production-data-analyzer",
     tags: ["Python", "NumPy", "Data Analysis", "Volve"],
     content: [
       {
         heading: "When a zero is real information",
         paragraphs: [
-          "Unlike neat classroom datasets, the Volve oilfield records reflect years of real operation: maintenance pauses, valve adjustments, and occasional sensor dropouts.",
-          "If you blindly replace every zero with an average or linear guess, you erase real shut-in periods and distort how the well actually behaved.",
+          "Unlike tidy classroom CSVs, the Volve oilfield dataset reflects years of real operation: maintenance pauses, valve changes, and occasional sensor dropouts.",
+          "If you replace every zero with an average or linear interpolation, you erase real shut-in periods and distort how the well actually behaved.",
         ],
-        annotation: "Zero flow alongside zero on-stream hours usually means a planned pause, not a broken sensor.",
+        annotation: "Zero flow with zero on-stream hours usually means a shut-in day, not a broken sensor.",
       },
       {
-        heading: "Separating regimes cleanly with NumPy",
+        heading: "Separating regimes with NumPy",
         paragraphs: [
-          "Using boolean indexing in NumPy makes it straightforward to keep active flowing days, planned shut-ins, and suspected sensor glitches in separate buckets before doing any math:",
+          "Boolean indexing in NumPy makes it straightforward to keep active flowing days, planned shut-ins, and suspected sensor glitches in separate buckets before running any calculations:",
         ],
         codeSnippet: {
           language: "python",
@@ -114,12 +114,12 @@ def segment_production_regimes(on_stream_hours, oil_volume, downhole_pressure):
         "dropout_indices": np.where(dropout_mask)[0],
     }`,
         },
-        annotation: "Clear boolean masks keep data assumptions explicit and easy to check later.",
+        annotation: "Explicit boolean masks make data assumptions easy to inspect and verify later.",
       },
       {
-        heading: "Slowing down before modeling",
+        heading: "Checking definitions before plotting",
         paragraphs: [
-          "Working through Volve has been a reminder that good data analysis starts with patience: listening to what the measurements actually represent before reaching for a chart or model.",
+          "Working through Volve showed me that checking what each column physically represents saves a lot of wrong charts later.",
         ],
       },
     ],
@@ -127,27 +127,27 @@ def segment_production_regimes(on_stream_hours, oil_volume, downhole_pressure):
   {
     slug: "schema-anchored-conversational-ai-pipelines",
     entryNo: "Note III",
-    title: "Keeping Conversational AI Grounded Inside Structured Code",
-    subtitle: "Notes from experimenting with Gemini and Google Places for SandyDesk",
+    title: "Validating LLM Outputs with Structured Schemas",
+    subtitle: "Notes from prototyping SandyDesk with Gemini and Google Places",
     category: "Artificial Intelligence",
     date: "November 2026",
     readTime: "5 min read",
     abstract:
-      "Reflections on letting language models interpret human intent while trusting validation schemas and real external APIs for facts.",
+      "Using language models to parse user messages while relying on Pydantic validation and external APIs for actual business data.",
     relatedProjectSlug: "sandydesk-automation",
     tags: ["Python", "Gemini API", "Automation", "Schemas"],
     content: [
       {
-        heading: "Where open-ended text falls short",
+        heading: "Where free-form chat falls short",
         paragraphs: [
-          "Language models are wonderful at reading messy human messages—understanding whether someone is asking for an appointment, a quote, or basic hours. Where they get risky is when we ask them to remember facts or speak directly to databases without checks.",
+          "Language models are good at reading messy messages and figuring out whether someone wants an appointment, a quote, or opening hours. They break down when you rely on them to remember factual business details or write straight to a database without checks.",
         ],
-        annotation: "Let the model understand intent; let validated schemas and real APIs handle facts.",
+        annotation: "Let the model parse intent; let validation schemas and real APIs supply the facts.",
       },
       {
         heading: "Validating every boundary",
         paragraphs: [
-          "In my SandyDesk prototypes, wrapping extracted inquiries in strict Python validation contracts ensures malformed outputs are caught early rather than silently passing through:",
+          "In my SandyDesk prototypes, wrapping parsed inquiries in Pydantic models catches missing or malformed fields early instead of passing bad data downstream:",
         ],
         codeSnippet: {
           language: "python",
@@ -163,9 +163,9 @@ class CustomerInquiry(BaseModel):
         },
       },
       {
-        heading: "Building piece by piece",
+        heading: "Keeping scripts modular first",
         paragraphs: [
-          "Keeping the Gemini parsing script and the Google Maps Places lookup modular makes it much easier to test each piece honestly before tying everything into a polished interface.",
+          "Keeping the Gemini parsing script and the Google Maps Places lookup separate makes each piece much easier to test before building a full frontend around them.",
         ],
       },
     ],

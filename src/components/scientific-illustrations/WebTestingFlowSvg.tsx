@@ -30,7 +30,7 @@ const TESTING_HOTSPOTS: HotspotItem[] = [
     title: "Hoppscotch Target & Write-Up",
     code: "Target · Observation",
     annotation:
-      "Examined Hoppscotch navigation, UI behavior, and stability—and published the findings and challenges in a technical article.",
+      "Tested Hoppscotch navigation, UI behavior, and stability, and documented the results in a technical article.",
   },
 ];
 
@@ -41,7 +41,7 @@ export const WebTestingFlowSvg: React.FC = () => {
     <div className="relative w-full aspect-[16/10] bg-paper-creamy/65 border border-ink/15 rounded-sm p-4 shadow-paper-sm overflow-hidden">
       <div className="flex items-center justify-between border-b border-rule/60 pb-2 mb-2 text-xs">
         <span className="font-serif italic text-ink/75">
-          Sketch V — Hybrid Playwright + Passmark browser testing architecture
+          Diagram V: Hybrid Playwright and Passmark browser testing setup
         </span>
         <span className="font-serif italic text-oxide text-[11px]">Click 1–3</span>
       </div>

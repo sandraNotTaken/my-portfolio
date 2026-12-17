@@ -97,13 +97,13 @@ export default function ContactPage() {
       {/* Header */}
       <header className="border-b border-rule/70 pb-8 space-y-3">
         <span className="font-serif italic text-sm text-oxide block">
-          Correspondence
+          Contact
         </span>
         <h1 className="font-serif text-4xl sm:text-5xl text-ink font-normal tracking-tight">
-          Say Hello
+          Get in Touch
         </h1>
         <p className="text-sm sm:text-base text-ink/75 font-sans max-w-2xl leading-relaxed">
-          If you would like to talk about backend engineering, applied AI, collaborations, or internship opportunities, feel free to write.
+          If you want to talk about a role, a project, or anything on this site, feel free to reach out.
         </p>
       </header>
 
@@ -229,7 +229,7 @@ export default function ContactPage() {
             Write a note
           </h2>
           <p className="font-sans text-xs text-ink/60 mb-6 border-b border-rule/60 pb-4">
-            Every field below is checked before preparing your email draft.
+            Fill in the fields below to prepare an email draft.
           </p>
 
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -242,7 +242,7 @@ export default function ContactPage() {
                 type="text"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="Ada Lovelace"
+                placeholder="Your name"
                 className={`w-full px-3.5 py-2.5 bg-paper-archive/70 border rounded-sm font-sans text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-oxide ${
                   errors.name ? "border-oxide" : "border-ink/15"
                 }`}
@@ -305,7 +305,7 @@ export default function ContactPage() {
                 rows={5}
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                placeholder="Tell me a little about what you're working on or would like to discuss..."
+                placeholder="Write your message here..."
                 className={`w-full px-3.5 py-2.5 bg-paper-archive/70 border rounded-sm font-sans text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-oxide ${
                   errors.message ? "border-oxide" : "border-ink/15"
                 }`}

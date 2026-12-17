@@ -28,7 +28,6 @@ export interface ProfileData {
     faculty: string;
     status: string;
     period: string;
-    cgpa: string;
     focusAreas: string[];
   }[];
   experience: {
@@ -63,96 +62,95 @@ export const PROFILE_DATA: ProfileData = {
   universityFull: "University of Benin",
   location: "Nigeria",
   seekingNote:
-    "Open to software engineering internships and collaborations in backend development and applied AI.",
+    "Open to software engineering internships, backend roles, and applied AI collaborations.",
   interests: [
     {
-      title: "Backend & Full-Stack Software Engineering",
-      note: "Building dependable web applications, authentication flows, and database-backed systems.",
+      title: "Backend & Full-Stack Engineering",
+      note: "Building web applications, authentication flows, and PostgreSQL-backed APIs.",
     },
     {
       title: "Applied Artificial Intelligence",
-      note: "Integrating Gemini, Groq, and OpenRouter models inside structured, predictable software.",
+      note: "Using Gemini, Groq, and OpenRouter APIs inside structured web and Python workflows.",
     },
     {
-      title: "Automated Testing & Browser Systems",
-      note: "Combining conventional Playwright automation with AI-assisted browser testing.",
+      title: "Automated Browser Testing",
+      note: "Combining Playwright scripts with AI-assisted browser testing to check real web apps.",
     },
     {
-      title: "Data Analysis & Scientific Computing",
-      note: "Working carefully through real-world industrial and operational records using Python and NumPy.",
+      title: "Data Analysis",
+      note: "Cleaning and analyzing real operational datasets with Python, NumPy, and Streamlit.",
     },
     {
-      title: "Intelligent Learning & Real-World Tools",
-      note: "Designing calm study systems, natural-language interfaces, and practical software.",
+      title: "Learning & Productivity Tools",
+      note: "Building study tools, natural-language interfaces, and small utilities I actually use.",
     },
   ],
   bio: {
     heroStatement:
-      "Final-year Computer Engineering student building thoughtful web systems, applied AI workflows, and tools that feel steady and human.",
+      "Final-year Computer Engineering student building full-stack web apps, AI integrations, and data tools.",
     summary:
-      "I am a final-year Computer Engineering student at the University of Benin (UNIBEN) with hands-on experience building full-stack web applications, integrating AI services, and exploring automated browser testing. My work spans spaced-repetition learning tools, natural-language interfaces for blockchain actions, data analysis, and hybrid web testing.",
+      "I study Computer Engineering at the University of Benin (UNIBEN). Most of my work sits around backend and full-stack web development, applied AI APIs, browser test automation, and data analysis with Python.",
     philosophicalNote:
-      "I like software that feels like a well-kept notebook—clear, unhurried, honest about what works today, and built with care for the person using it.",
+      "I prefer software that is straightforward to use, clear about what it does, and built to solve a real problem.",
   },
   skills: [
     {
       category: "Programming & Web",
       subtitle: "Languages & interfaces",
       description:
-        "Core languages and web technologies used across full-stack platforms, hackathon builds, and scripts.",
+        "Core languages and web technologies used across full-stack apps, hackathon builds, and scripts.",
       skills: [
-        { name: "JavaScript", verified: true, level: "Full-stack web apps, Node.js & test automation" },
-        { name: "TypeScript", verified: true, level: "Type-safe Next.js applications & schemas" },
-        { name: "Python (basic)", verified: true, level: "Data analysis with NumPy & backend scripting" },
-        { name: "React & Next.js", verified: true, level: "App Router, interactive UIs & API routes" },
-        { name: "Node.js", verified: true, level: "Backend services & automation tooling" },
-        { name: "HTML & CSS", verified: true, level: "Semantic markup & responsive editorial styling" },
+        { name: "JavaScript", verified: true, level: "Web apps, Node.js, and test scripts" },
+        { name: "TypeScript", verified: true, level: "Type-safe Next.js apps and database schemas" },
+        { name: "Python (basic)", verified: true, level: "Data analysis with NumPy and backend scripts" },
+        { name: "React & Next.js", verified: true, level: "App Router, UI components, and API routes" },
+        { name: "Node.js", verified: true, level: "Backend logic and automation scripts" },
+        { name: "HTML & CSS", verified: true, level: "Semantic markup and responsive layouts" },
       ],
     },
     {
       category: "Databases & Tooling",
       subtitle: "Persistence & workflow",
-      description: "Relational storage, ORM modeling, version control, and browser testing tools.",
+      description: "Relational databases, ORM modeling, version control, and browser testing tools.",
       skills: [
-        { name: "PostgreSQL", verified: true, level: "Relational schemas for users, decks & review logs" },
-        { name: "Prisma", verified: true, level: "Type-safe database migrations & queries" },
+        { name: "PostgreSQL", verified: true, level: "Relational schemas for users, decks, and review logs" },
+        { name: "Prisma", verified: true, level: "Type-safe migrations and queries" },
         { name: "Neon", verified: true, level: "Serverless PostgreSQL hosting" },
-        { name: "NextAuth", verified: true, level: "Registration & credentials authentication" },
-        { name: "Git & GitHub", verified: true, level: "Collaborative development & version history" },
+        { name: "NextAuth", verified: true, level: "User registration and credentials sign-in" },
+        { name: "Git & GitHub", verified: true, level: "Version control and collaboration" },
         { name: "Playwright", verified: true, level: "Automated end-to-end browser testing" },
       ],
     },
     {
       category: "Applied AI & Blockchain",
       subtitle: "Model & contract integrations",
-      description: "APIs and developer tools explored across hackathon prototypes and learning apps.",
+      description: "APIs and developer tools used across hackathon prototypes and study apps.",
       skills: [
-        { name: "Google Gemini API", verified: true, level: "Natural-language intent parsing & extraction" },
-        { name: "Groq API", verified: true, level: "Fast LLM inference for learning workflows" },
-        { name: "OpenRouter", verified: true, level: "Multi-model routing for AI testing experiments" },
+        { name: "Google Gemini API", verified: true, level: "Natural-language intent parsing and extraction" },
+        { name: "Groq API", verified: true, level: "Fast LLM inference for flashcard and study tools" },
+        { name: "OpenRouter", verified: true, level: "Model routing for AI browser testing" },
         { name: "Passmark", verified: true, level: "Natural-language AI-assisted browser testing" },
-        { name: "Hardhat & X Layer", verified: true, level: "Smart-contract integration & execution" },
+        { name: "Hardhat & X Layer", verified: true, level: "Smart-contract setup and on-chain execution" },
       ],
     },
     {
       category: "Data & Exploration",
       subtitle: "Numerical study",
-      description: "Foundational data exploration and engineering practices.",
+      description: "Working with numerical datasets and documenting what I find.",
       skills: [
-        { name: "NumPy", verified: true, level: "Array computation & regime masking on field records" },
+        { name: "NumPy", verified: true, level: "Array computation and masking on field records" },
         { name: "Data Cleaning", verified: true, level: "Separating active readings from shut-in gaps" },
-        { name: "Technical Writing", verified: true, level: "Documenting implementation & testing challenges" },
+        { name: "Technical Writing", verified: true, level: "Writing up implementation and testing notes" },
       ],
     },
   ],
   education: [
     {
       institution: "University of Benin (UNIBEN)",
-      degree: "Bachelor of Engineering (B.Eng.) — Computer Engineering",
+      degree: "Bachelor of Engineering (B.Eng.), Computer Engineering",
       faculty: "Faculty of Engineering",
       status: "Final Year · Currently Enrolled",
       period: "2023 – 2027 (Expected)",
-      cgpa: "4.096 / 5.00",
       focusAreas: [
         "Software Engineering & Backend Systems",
         "Data Structures, Algorithms & Complexity",
@@ -164,7 +162,7 @@ export const PROFILE_DATA: ProfileData = {
   ],
   experience: [
     {
-      role: "SIWES Trainee — ICT Department",
+      role: "SIWES Trainee, ICT Department",
       organization: "National Institute for Policy and Strategic Studies (NIPSS)",
       location: "Kuru",
       period: "May 2026 – September 2026",

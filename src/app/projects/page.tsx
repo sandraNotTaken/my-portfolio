@@ -40,7 +40,7 @@ export default function ProjectsPage() {
           Projects &amp; Studies
         </h1>
         <p className="text-sm sm:text-base text-ink/75 font-sans max-w-2xl leading-relaxed">
-          A small collection of software projects, data explorations, and early AI experiments—written up with honest notes on what works today and what is still evolving.
+          Web applications, hackathon builds, data analysis work, and early prototypes, with notes on what is finished and what is still in progress.
         </p>
       </header>
 

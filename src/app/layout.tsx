@@ -27,9 +27,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Esewi Osarugue Sandra — Computer Engineering Portfolio",
+  title: "Esewi Osarugue Sandra | Computer Engineering Portfolio",
   description:
-    "Personal portfolio and technical notebook of Esewi Osarugue Sandra, Computer Engineering student at the University of Benin (UNIBEN). Exploring software engineering, applied AI, and data analysis.",
+    "Portfolio and technical notes of Esewi Osarugue Sandra, final-year Computer Engineering student at the University of Benin (UNIBEN).",
   keywords: [
     "Esewi Sandra",
     "Esewi Osarugue Sandra",

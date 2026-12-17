@@ -33,13 +33,13 @@ export default function NotebookPage() {
       {/* Header */}
       <header className="border-b border-rule/70 pb-8 space-y-4">
         <span className="font-serif italic text-sm text-oxide block">
-          Writing &amp; Reflections
+          Technical Notes
         </span>
         <h1 className="font-serif text-4xl sm:text-5xl text-ink font-normal tracking-tight">
           Notebook
         </h1>
         <p className="text-sm sm:text-base text-ink/75 font-sans max-w-2xl leading-relaxed">
-          Working notes, small derivations, and thoughts written while untangling datasets, building study tools, and exploring how language models behave.
+          Short notes written while cleaning datasets, implementing study algorithms, and working with AI APIs.
         </p>
 
         {/* Soft Category Pills */}
@@ -221,7 +221,7 @@ export default function NotebookPage() {
               href={`/projects/${activeEntry.relatedProjectSlug}`}
               className="inline-flex items-center gap-1.5 font-sans text-xs text-oxide hover:underline font-medium"
             >
-              <span>Read the related project story</span>
+              <span>View related project</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </footer>

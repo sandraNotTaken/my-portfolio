@@ -158,10 +158,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <section className="grid grid-cols-1 md:grid-cols-2 gap-10 border-t border-rule/70 pt-10">
           <div className="space-y-3">
             <span className="font-serif italic text-sm text-oxide block">
-              Starting question
+              Context
             </span>
             <h2 className="font-serif text-2xl text-ink font-medium">
-              The problem I wanted to understand
+              The problem
             </h2>
             <p className="text-sm text-ink/80 font-sans leading-relaxed">
               {project.problemStatement}
@@ -170,10 +170,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
           <div className="space-y-3">
             <span className="font-serif italic text-sm text-olive block">
-              Personal motivation
+              Motivation
             </span>
             <h2 className="font-serif text-2xl text-ink font-medium">
-              Why I chose to build it
+              Why I built it
             </h2>
             <p className="text-sm text-ink/80 font-sans leading-relaxed">
               {project.motivation}
@@ -187,10 +187,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <section className="border-t border-rule/70 pt-10 space-y-6">
           <div className="space-y-2">
             <span className="font-serif italic text-sm text-oxide block">
-              How it fits together
+              Architecture
             </span>
             <h2 className="font-serif text-3xl text-ink font-normal">
-              System Flow &amp; Interactive Sketch
+              System Flow &amp; Diagram
             </h2>
             <p className="text-sm text-ink/75 font-sans leading-relaxed max-w-2xl">
               {project.architecture.summary}
@@ -200,10 +200,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <div className="space-y-4">
             {renderIllustration()}
             <MarginaliaNote
-              code="Reading this sketch"
+              code="Diagram notes"
               title="Explore the parts"
-              summary="Click any numbered point (1–3) on the illustration above for a short note."
-              details="Press Escape or click a circle again to close its note. Each piece distinguishes working code from prototypes and planned ideas."
+              summary="Click any numbered point (1–3) on the diagram for a quick note."
+              details="Press Escape or click the circle again to close it."
             />
           </div>
 
@@ -322,7 +322,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               Reflections
             </span>
             <h2 className="font-serif text-3xl text-ink font-normal">
-              Choices &amp; Lessons Along the Way
+              Decisions &amp; Lessons
             </h2>
           </div>
 
@@ -371,7 +371,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               Current state
             </span>
             <h2 className="font-serif text-3xl text-ink font-normal">
-              Where Things Stand Today
+              Current Status
             </h2>
           </div>
 

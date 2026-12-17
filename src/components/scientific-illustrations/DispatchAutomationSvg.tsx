@@ -12,7 +12,7 @@ const SANDY_HOTSPOTS: HotspotItem[] = [
     title: "Understanding Intent with Gemini",
     code: "Step 2 · Language",
     annotation:
-      "Reads messy customer questions and pulls out structured fields—service type, urgency, and contact info—without inventing facts.",
+      "Reads incoming customer messages and extracts structured fields like service type, urgency, and contact info.",
   },
   {
     id: "pydantic-guardrail",
@@ -41,7 +41,7 @@ export const DispatchAutomationSvg: React.FC = () => {
     <div className="relative w-full aspect-[16/10] bg-paper-creamy/65 border border-ink/15 rounded-sm p-4 shadow-paper-sm overflow-hidden">
       <div className="flex items-center justify-between border-b border-rule/60 pb-2 mb-2 text-xs">
         <span className="font-serif italic text-ink/75">
-          Sketch III — Separating conversational reasoning from factual lookup
+          Diagram III: Separating intent parsing from factual lookups
         </span>
         <span className="font-serif italic text-oxide text-[11px]">Click 1–3</span>
       </div>

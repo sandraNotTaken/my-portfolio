@@ -53,14 +53,14 @@ export const PROJECTS: Project[] = [
     categoryLabel: "Learning Systems",
     subtitle: "Full-stack spaced-repetition learning platform powered by SM-2 and AI study tools",
     brief:
-      "A personal full-stack learning platform featuring PDF-to-flashcard generation, SM-2 spaced-repetition scheduling, a review-forecast calendar, practice exams, a Feynman-style concept explanation tool, and a Pomodoro focus workspace.",
+      "A full-stack study app I am building with PDF-to-flashcard generation, SM-2 spaced repetition, a review-forecast calendar, practice exams, a Feynman explanation tool, and a Pomodoro timer.",
     domain: "Full-Stack Web",
     role: "Creator & Full-Stack Developer",
     timeline: "Personal Project · In Development",
     statusBadge: "In Development",
     statusLabel: "Building",
     statusSummary:
-      "Built with Next.js, TypeScript, PostgreSQL, Prisma, Neon, NextAuth, and the Groq API. User registration and credentials-based login are implemented along with core study tools; Google sign-in remains in development.",
+      "Built with Next.js, TypeScript, PostgreSQL, Prisma, Neon, NextAuth, and the Groq API. Registration, email/password sign-in, and the core study tools are working. Google sign-in is still in progress.",
     technologies: [
       { name: "Next.js", role: "Full-stack App Router & API endpoints" },
       { name: "TypeScript", role: "End-to-end type safety" },
@@ -78,70 +78,70 @@ export const PROJECTS: Project[] = [
         src: "/projects/synapse-learning-platform/study-lounge.jpg",
         alt: "Synapse Study Lounge dashboard showing Focus Mode, daily 60-minute study goal, 25:00 Pomodoro timer, courses summary, and Exam Countdown & Revision Plan",
         caption:
-          "Study Lounge dashboard — Focus Mode sidebar, daily goal tracking, 25:00 Pomodoro timer, and Exam Countdown & Revision Plan.",
+          "Study Lounge dashboard: Focus Mode sidebar, daily goal tracking, 25:00 Pomodoro timer, and Exam Countdown & Revision Plan.",
       },
       {
         src: "/projects/synapse-learning-platform/signin.jpg",
         alt: "Synapse authentication screen with credentials sign-in form, Google sign-in button, and Study Space Preview panel",
         caption:
-          "Authentication & Study Space Preview — credentials login flow and workspace overview.",
+          "Sign-in screen and Study Space Preview panel.",
       },
       {
         src: "/projects/synapse-learning-platform/security-settings.jpg",
         alt: "Synapse Settings and Analytics view showing Security and Data Privacy options, Two-Factor Authentication configuration, and CPE 481 Numerical Methods course navigation",
         caption:
-          "Settings & Analytics — security controls, 2FA configuration, and course navigation (CPE 481 Numerical Methods).",
+          "Settings & Analytics: security controls, 2FA setup, and course navigation (CPE 481 Numerical Methods).",
       },
     ],
     highlights: [
       "PDF-to-flashcard generation paired with SM-2 spaced-repetition review scheduling and a review-forecast calendar.",
-      "Includes practice exams, a Feynman-style concept explanation tool, and a Pomodoro focus workspace.",
-      "Implemented user registration and credentials-based login backed by PostgreSQL, Prisma, and Neon.",
-      "Honest status: Google sign-in remains in development while credentials authentication is active.",
+      "Includes practice exams, a Feynman explanation tool, and a Pomodoro timer.",
+      "User registration and email/password login backed by PostgreSQL, Prisma, and Neon.",
+      "Google OAuth sign-in is still in development while credentials login is active.",
     ],
     problemStatement:
-      "Studying technical subjects often means switching awkwardly between static PDFs, scattered flashcards, timers, and self-testing notes. Without scheduled recall, newly learned concepts fade quickly before exams or real-world application.",
+      "When studying engineering courses, my notes, PDFs, flashcards, and timers usually end up spread across different apps. Without scheduled review, it is easy to forget material a few days after reading it.",
     motivation:
-      "I wanted one calm, cohesive workspace where reading material can become scheduled recall cards, practice exams, and Feynman explanations without noisy distractions.",
+      "I wanted one study app where I could upload a PDF, turn it into spaced-repetition flashcards, run practice exams, and time my sessions in the same place.",
     technicalDecisions: [
       {
         decision: "Next.js App Router with PostgreSQL (Neon) and Prisma",
-        rationale: "Provides a clean full-stack architecture where authentication, PDF processing, and spaced-repetition state stay strongly typed from database schema to UI.",
-        tradeoffs: "Requires disciplined separation between server mutations and interactive study components.",
+        rationale: "Keeps authentication, PDF processing, and spaced-repetition data typed from the database schema to the UI.",
+        tradeoffs: "Requires keeping server mutations separated from interactive study components.",
       },
       {
-        decision: "Classic SM-2 review scheduling + review-forecast calendar",
-        rationale: "SM-2 computes deterministic review intervals while allowing learners to see upcoming review load on a calendar ahead of time.",
-        tradeoffs: "Simpler than adaptive neural schedulers, yet transparent and predictable to debug.",
+        decision: "SM-2 review scheduling + review-forecast calendar",
+        rationale: "SM-2 calculates predictable review intervals and lets you see upcoming daily card volume ahead of time.",
+        tradeoffs: "Simpler than adaptive ML schedulers, but easy to inspect and debug.",
       },
       {
-        decision: "Shipping credentials login first while iterating on Google OAuth",
-        rationale: "Implementing registration and email/password login via NextAuth unlocked full user-scoped decks and study sessions immediately.",
-        tradeoffs: "Google sign-in remains in development as an upcoming convenience enhancement.",
+        decision: "Shipping credentials login first while finishing Google OAuth",
+        rationale: "Getting registration and email/password sign-in working with NextAuth let me test private user decks and study history right away.",
+        tradeoffs: "Google sign-in is still in progress.",
       },
     ],
     architecture: {
       summary:
-        "Learners sign in via NextAuth credentials to access private PostgreSQL-backed decks on Neon, turn PDFs into flashcards via Groq, and study using SM-2 scheduling, practice exams, Feynman prompts, and Pomodoro timing.",
+        "Users sign in with NextAuth credentials to open their PostgreSQL-backed decks on Neon, turn PDFs into flashcards with Groq, and study using SM-2 scheduling, practice exams, Feynman prompts, and a Pomodoro timer.",
       components: [
         {
           name: "Registration & Credentials Auth",
-          purpose: "User sign-up and credentials-based login managed through NextAuth and Prisma.",
+          purpose: "User sign-up and email/password login handled through NextAuth and Prisma.",
           status: "Working",
         },
         {
           name: "SM-2 Scheduler & Forecast Calendar",
-          purpose: "Calculates next review dates and visualizes upcoming card load.",
+          purpose: "Calculates next review dates and plots upcoming card load.",
           status: "Working",
         },
         {
           name: "PDF-to-Flashcard & Study Tools",
-          purpose: "Generates cards from PDFs alongside practice exams, Feynman explanations, and Pomodoro workspace.",
+          purpose: "Generates cards from PDFs alongside practice exams, Feynman explanations, and the Pomodoro timer.",
           status: "Working",
         },
         {
           name: "Google Sign-In Integration",
-          purpose: "OAuth provider configuration and account linking.",
+          purpose: "OAuth provider setup and account linking.",
           status: "Prototype",
         },
       ],
@@ -150,28 +150,28 @@ export const PROJECTS: Project[] = [
       working: [
         "User registration and credentials-based login with NextAuth.",
         "PDF-to-flashcard generation, SM-2 review scheduling, and review-forecast calendar.",
-        "Practice exams, Feynman-style concept explanation tool, and Pomodoro focus workspace.",
+        "Practice exams, Feynman explanation tool, and Pomodoro focus workspace.",
       ],
       prototypes: [
-        "Google OAuth sign-in flow (currently in development).",
+        "Google OAuth sign-in flow (in development).",
       ],
       planned: [
-        "Polished mobile study gestures and expanded deck import/export formats.",
+        "Mobile study gestures and more deck import/export options.",
       ],
     },
     challengesAndLessons: [
       {
-        challenge: "Coordinating multiple study modes (flashcards, practice exams, Feynman tool, Pomodoro) in one interface.",
-        lesson: "Keeping each tool anchored around the user's shared deck and PostgreSQL schema stops the workspace from feeling fragmented.",
+        challenge: "Fitting flashcards, practice exams, Feynman prompts, and a Pomodoro timer into one layout.",
+        lesson: "Keeping every feature tied to the same course and deck tables in PostgreSQL prevented the app from feeling disjointed.",
       },
       {
-        challenge: "Handling timezones cleanly on review-forecast calendars.",
-        lesson: "Normalizing UTC timestamps in PostgreSQL and resolving local day boundaries consistently avoids off-by-one review days.",
+        challenge: "Handling timezones reliably on the review-forecast calendar.",
+        lesson: "Storing UTC timestamps in PostgreSQL and resolving local day boundaries consistently prevented off-by-one review days.",
       },
     ],
     futureImprovements: [
-      "Complete Google sign-in integration alongside existing credentials login.",
-      "Add deck sharing and richer keyboard-driven study shortcuts.",
+      "Finish Google sign-in integration alongside credentials login.",
+      "Add deck sharing and keyboard shortcuts for faster reviews.",
     ],
   },
   {
@@ -180,18 +180,18 @@ export const PROJECTS: Project[] = [
     categoryLabel: "Applied AI & Web3",
     subtitle: "Natural-language interface translating user goals into smart-contract actions",
     brief:
-      "Built for the BuildX AI Season Hackathon (2026). An application that interprets natural-language user goals via the Google Gemini API and connects them to smart-contract actions using Hardhat on X Layer.",
+      "Built for the BuildX AI Season Hackathon (2026). Takes plain-English goals, parses them with the Google Gemini API, and connects them to smart-contract actions built with Hardhat on X Layer.",
     domain: "Applied AI & Blockchain",
-    role: "Technical Lead (collaborated with 1 teammate handling social media)",
+    role: "Technical Lead (teammate handled social media)",
     timeline: "BuildX AI Season Hackathon · 2026",
     statusBadge: "Active Investigation",
     statusLabel: "Hackathon Build",
     statusSummary:
-      "Built during the BuildX AI Season Hackathon (2026). Led all technical development—integrating Gemini API intent parsing with Hardhat smart contracts deployed on X Layer.",
+      "Built during the BuildX AI Season Hackathon (2026). I handled the technical implementation, connecting Gemini API intent parsing to Hardhat smart contracts on X Layer.",
     technologies: [
       { name: "Next.js", role: "User interface & intent workflow" },
       { name: "Google Gemini API", role: "Natural-language goal parsing" },
-      { name: "Hardhat", role: "Smart-contract development & deployment" },
+      { name: "Hardhat", role: "Smart-contract setup & deployment" },
       { name: "X Layer", role: "Target blockchain execution layer" },
     ],
     links: {
@@ -202,37 +202,37 @@ export const PROJECTS: Project[] = [
         src: "/projects/intentx-x-intent-engine/strategy-desk.jpg",
         alt: "IntentX Protocol Strategy Execution Desk showing natural-language strategy editor, preset prompts, Execution Telemetry Logs, Active Strategies Board, and X Layer Testnet indicator",
         caption:
-          "Strategy Execution Desk — natural-language strategy editor, preset policy prompts, execution telemetry logs, and X Layer testnet status.",
+          "Strategy Execution Desk: natural-language strategy editor, preset prompts, execution telemetry logs, and X Layer testnet status.",
       },
     ],
     highlights: [
-      "Built for the BuildX AI Season Hackathon, 2026, leading full technical development.",
-      "Interprets plain-English user goals with Gemini API and maps them to structured smart-contract actions.",
-      "Implemented smart-contract integration using Hardhat on X Layer.",
+      "Built for the BuildX AI Season Hackathon (2026), leading all technical development.",
+      "Uses the Gemini API to turn plain-English goals into structured smart-contract parameters.",
+      "Connected smart-contract actions using Hardhat on X Layer.",
     ],
     problemStatement:
-      "Interacting with blockchain smart contracts usually requires navigating unfamiliar transaction parameters, addresses, and technical terminology, creating friction for everyday users.",
+      "Calling blockchain smart contracts directly usually means dealing with contract addresses, raw parameters, and unfamiliar interfaces.",
     motivation:
-      "During the BuildX AI Season Hackathon, I wanted to test whether natural language could serve as a clearer front door to smart-contract interactions without hiding what action is being triggered.",
+      "For the BuildX AI Season Hackathon, I wanted to see how well plain-English input could map to smart-contract actions while still showing the user what would run on-chain.",
     technicalDecisions: [
       {
-        decision: "Gemini API for structured intent extraction before contract calls",
-        rationale: "Separating natural-language interpretation from deterministic Hardhat contract execution keeps on-chain actions predictable.",
-        tradeoffs: "Requires careful schema validation between parsed AI intent and contract parameters.",
+        decision: "Using the Gemini API for structured intent extraction before contract calls",
+        rationale: "Separating natural-language parsing from Hardhat contract execution keeps on-chain actions predictable.",
+        tradeoffs: "Requires strict schema checks between the parsed AI output and contract inputs.",
       },
       {
-        decision: "Hardhat integration targeting X Layer",
-        rationale: "Hardhat offered fast iteration, testing, and clear contract integration within a tight hackathon timeline.",
-        tradeoffs: "Focused on core hackathon flows rather than broad multi-chain coverage.",
+        decision: "Hardhat setup targeting X Layer",
+        rationale: "Hardhat let me iterate, test, and deploy contract integrations quickly within a hackathon deadline.",
+        tradeoffs: "Scoped to the main hackathon flows instead of multi-chain support.",
       },
     ],
     architecture: {
       summary:
-        "A Next.js frontend captures a user's plain-language goal, parses the intent into structured parameters via the Gemini API, and connects to Hardhat-managed smart contracts on X Layer.",
+        "A Next.js UI accepts a user's plain-English instruction, parses the parameters through the Gemini API, and connects them to Hardhat-managed smart contracts on X Layer.",
       components: [
         {
           name: "Next.js Intent Interface",
-          purpose: "Accepts natural-language user goals and previews parsed actions.",
+          purpose: "Takes natural-language goals and previews the parsed actions.",
           status: "Working",
         },
         {
@@ -242,7 +242,7 @@ export const PROJECTS: Project[] = [
         },
         {
           name: "Hardhat & X Layer Integration",
-          purpose: "Connects verified intent payloads to smart-contract actions.",
+          purpose: "Connects validated payloads to smart-contract calls.",
           status: "Working",
         },
       ],
@@ -253,16 +253,16 @@ export const PROJECTS: Project[] = [
         "Smart-contract integration built with Hardhat on X Layer.",
       ],
       prototypes: [
-        "Expanded safety confirmations before transaction dispatch.",
+        "Extra confirmation checks before dispatching transactions.",
       ],
       planned: [
-        "Support for a wider catalog of contract templates and clearer error recovery.",
+        "More contract templates and clearer error handling.",
       ],
     },
     challengesAndLessons: [
       {
-        challenge: "Owning end-to-end technical execution under hackathon time pressure while a teammate handled social media.",
-        lesson: "Keeping the contract scope tight and validating Gemini outputs early kept the core integration working end to end.",
+        challenge: "Handling all technical build tasks alone under hackathon time limits while a teammate managed social media.",
+        lesson: "Keeping the contract scope focused and validating Gemini outputs early kept the core flow working end to end.",
       },
     ],
     futureImprovements: [
@@ -273,72 +273,72 @@ export const PROJECTS: Project[] = [
     slug: "ai-automated-web-testing-suite",
     title: "AI-Powered Automated Web Testing Suite",
     categoryLabel: "Testing & Automation",
-    subtitle: "Hybrid browser testing pairing Playwright with AI-assisted natural-language execution",
+    subtitle: "Hybrid browser testing pairing Playwright with AI-assisted natural-language runs",
     brief:
-      "Built for the Breaking Apps Hackathon (2026). Explored a hybrid testing workflow combining conventional Playwright automation with Passmark's natural-language test execution and OpenRouter to examine Hoppscotch navigation, interface behavior, and stability.",
+      "Built for the Breaking Apps Hackathon (2026). Paired standard Playwright scripts with Passmark and OpenRouter to test Hoppscotch's navigation, UI behavior, and stability.",
     domain: "Automated Browser Testing",
     role: "Developer & Technical Author",
     timeline: "Breaking Apps Hackathon · 2026",
     statusBadge: "Active Investigation",
     statusLabel: "Published Study",
     statusSummary:
-      "Built and documented during the Breaking Apps Hackathon (2026), combining Playwright scripts with Passmark natural-language browser execution and publishing a technical article on the findings.",
+      "Built during the Breaking Apps Hackathon (2026) and written up in a Hashnode article covering what worked and what broke.",
     technologies: [
-      { name: "JavaScript", role: "Test scripts & orchestration" },
+      { name: "JavaScript", role: "Test scripts & setup" },
       { name: "Node.js", role: "Runtime environment" },
-      { name: "Playwright", role: "Deterministic browser automation" },
+      { name: "Playwright", role: "Scripted browser automation" },
       { name: "Passmark", role: "Natural-language AI test execution" },
-      { name: "OpenRouter", role: "LLM model routing for test steps" },
+      { name: "OpenRouter", role: "Model routing for AI test steps" },
     ],
     links: {
       github: "https://github.com/sandraNotTaken/MY--HACKATHON-TESTS",
       article: "https://sandyyyyy.hashnode.dev/my-first-ai-powered-test-suite-with-passmark",
     },
     highlights: [
-      "Built for the Breaking Apps Hackathon, 2026.",
-      "Combined deterministic Playwright assertions with Passmark natural-language browser testing.",
-      "Examined Hoppscotch navigation, interface behavior, and stability under real user flows.",
-      "Documented the hybrid approach and implementation challenges in a published technical article.",
+      "Built for the Breaking Apps Hackathon (2026).",
+      "Combined scripted Playwright checks with Passmark natural-language browser tests.",
+      "Tested Hoppscotch's navigation, UI behavior, and stability across user flows.",
+      "Wrote up the setup and testing issues in a technical article on Hashnode.",
     ],
     problemStatement:
-      "Conventional end-to-end tests are fast and deterministic but brittle when UI selectors shift, while purely AI-driven browser agents can be slower or less predictable on strict regressions.",
+      "Standard end-to-end tests are fast and repeatable, but they break easily when page selectors change. Pure AI browser agents handle UI changes better, but they can be slower and less consistent.",
     motivation:
-      "Testing Hoppscotch during the Breaking Apps Hackathon offered a practical way to compare where Playwright excels and where natural-language test execution via Passmark helps explore edge-case UI behavior.",
+      "Testing Hoppscotch during the hackathon was a good chance to compare scripted Playwright checks side by side with natural-language steps in Passmark.",
     technicalDecisions: [
       {
-        decision: "Hybrid Playwright + Passmark + OpenRouter architecture",
-        rationale: "Using Playwright for repeatable baseline paths and Passmark for natural-language exploratory steps balances speed with flexibility.",
-        tradeoffs: "Requires managing non-deterministic LLM timing alongside strict browser assertions.",
+        decision: "Hybrid Playwright + Passmark + OpenRouter setup",
+        rationale: "Using Playwright for core paths and Passmark for natural-language steps balances speed with flexibility.",
+        tradeoffs: "Need to account for variable LLM response times alongside strict browser assertions.",
       },
     ],
     architecture: {
       summary:
-        "Node.js coordinates conventional Playwright browser suites alongside Passmark natural-language test runs routed through OpenRouter to probe Hoppscotch workflows.",
+        "Node.js runs Playwright test scripts alongside Passmark natural-language browser tests routed through OpenRouter against Hoppscotch.",
       components: [
         {
           name: "Playwright Core Suite",
-          purpose: "Deterministic navigation and UI assertion checks.",
+          purpose: "Repeatable navigation and UI assertion checks.",
           status: "Working",
         },
         {
           name: "Passmark + OpenRouter Runner",
-          purpose: "Executes natural-language browser test scenarios against Hoppscotch.",
+          purpose: "Runs natural-language browser test steps on Hoppscotch.",
           status: "Working",
         },
         {
           name: "Technical Write-up",
-          purpose: "Documents architecture choices and implementation challenges.",
+          purpose: "Documents setup choices and testing issues encountered.",
           status: "Working",
         },
       ],
     },
     implementationStatus: {
       working: [
-        "Playwright automation scripts and Passmark natural-language execution against Hoppscotch.",
-        "Published technical article detailing the approach and challenges encountered.",
+        "Playwright automation scripts and Passmark natural-language runs against Hoppscotch.",
+        "Published Hashnode article detailing the setup and challenges.",
       ],
       prototypes: [
-        "Unified reporting comparing deterministic vs. AI-assisted test runs.",
+        "Combined reporting comparing scripted vs. AI-assisted runs.",
       ],
       planned: [
         "CI runner templates and automatic failure trace summaries.",
@@ -346,12 +346,12 @@ export const PROJECTS: Project[] = [
     },
     challengesAndLessons: [
       {
-        challenge: "Diagnosing flakiness and timing differences between scripted Playwright locators and AI-driven steps.",
-        lesson: "Documenting where AI-assisted steps help exploration—and where deterministic Playwright remains irreplaceable—clarified real-world QA trade-offs.",
+        challenge: "Debugging flakiness and timing differences between Playwright locators and AI-driven steps.",
+        lesson: "Running both side by side made it clear where natural-language testing helps with exploration and where scripted Playwright checks are still more reliable.",
       },
     ],
     futureImprovements: [
-      "Add structured diff reporting comparing selector-based and natural-language test coverage.",
+      "Add structured diff reporting comparing selector-based and natural-language coverage.",
     ],
   },
   {
@@ -360,14 +360,14 @@ export const PROJECTS: Project[] = [
     categoryLabel: "Data & Computation",
     subtitle: "Exploring real-world North Sea oilfield records with Python and NumPy",
     brief:
-      "An ongoing data exploration project studying Equinor's public Volve oilfield dataset—learning how to clean daily well production logs, separate shut-in periods from flowing days, and structure sensor measurements using Python and NumPy.",
+      "An ongoing data project using Equinor's public Volve oilfield dataset. Uses Python, NumPy, Streamlit, and Plotly to clean daily well records, separate shut-in periods from flowing days, and plot field production metrics.",
     domain: "Data Analysis",
     role: "Sole Author & Analyst",
     timeline: "Ongoing Exploration",
     statusBadge: "Active Investigation",
     statusLabel: "Exploring",
     statusSummary:
-      "Currently in exploratory data analysis—cleaning daily well records, handling zero-flow periods, and structuring NumPy arrays without inventing predictive claims.",
+      "Currently focused on data cleaning, shut-in filtering, and interactive Streamlit charts for cumulative production and Voidage Replacement Ratio (VRR).",
     technologies: [
       { name: "Python", role: "Data parsing & analysis scripts" },
       { name: "NumPy", role: "Array operations & boolean masking" },
@@ -384,50 +384,50 @@ export const PROJECTS: Project[] = [
         src: "/projects/volve-production-data-analyzer/dashboard.jpg",
         alt: "Volve Production Analyzer Dashboard showing Field Performance Overview metrics for Cumulative Oil, Cumulative Gas, Produced Water, and Voidage Replacement (VRR)",
         caption:
-          "Production Analyzer Dashboard — Field Performance Overview tracking cumulative oil, gas, produced water, water cut, and Voidage Replacement Ratio (VRR) for Volve Field (Block 15/9).",
+          "Production Analyzer Dashboard: Field Performance Overview tracking cumulative oil, gas, produced water, water cut, and Voidage Replacement Ratio (VRR) for Volve Field (Block 15/9).",
       },
       {
         src: "/projects/volve-production-data-analyzer/cumulative-production.jpg",
         alt: "Volve Field Cumulative Production and Water Injection multi-series chart plotting cumulative oil, produced water, water injected, and gas from 2008 to 2016",
         caption:
-          "Cumulative Production and Water Injection — multi-series chart comparing liquid volumes (Million Sm³) and gas volume (Billion Sm³) over time.",
+          "Cumulative Production and Water Injection: chart comparing liquid volumes (Million Sm³) and gas volume (Billion Sm³) over time.",
       },
       {
         src: "/projects/volve-production-data-analyzer/vrr-chart.jpg",
         alt: "Volve Production Data Analyzer Streamlit interface showing a Voidage Replacement Ratio (VRR) chart of Cumulative Water Injected versus Cumulative Liquids Produced",
         caption:
-          "Voidage Replacement Ratio (VRR) — tracking actual cumulative water injection against the 1:1 liquid voidage balance line.",
+          "Voidage Replacement Ratio (VRR): tracking actual cumulative water injection against the 1:1 liquid voidage balance line.",
       },
       {
         src: "/projects/volve-production-data-analyzer/upload-dataset.png",
         alt: "Volve Production Data Analyzer sidebar showing Default Dataset (Volve Field Demo) and Upload Custom Dataset options accepting CSV, XLSX, and XLS files",
         caption:
-          "Dataset Source selector — switching between the default Volve Field Demo dataset and custom CSV, XLSX, or XLS production file uploads.",
+          "Dataset Source selector: switching between the Volve Field Demo dataset and custom CSV, XLSX, or XLS uploads.",
       },
     ],
     highlights: [
-      "Works directly with daily production and operating logs from the public Volve oilfield dataset.",
-      "Focuses on distinguishing scheduled well shut-ins from true sensor dropouts.",
-      "Presents findings honestly as an evolving study without invented metrics or forecasts.",
+      "Reads daily production and operating logs from the public Volve oilfield dataset.",
+      "Separates planned well shut-ins from actual sensor dropouts using NumPy boolean masks.",
+      "Includes a Streamlit dashboard with cumulative production charts, VRR tracking, and custom CSV/Excel uploads.",
     ],
     problemStatement:
-      "Real industrial datasets rarely arrive clean. Daily oilfield logs include maintenance shut-ins, zero-flow intervals, and missing readings that skew statistics if averaged blindly.",
+      "Real oilfield logs are messy. Daily records include maintenance shut-ins, zero-flow days, and missing sensor readings that skew averages if you process them blindly.",
     motivation:
-      "I wanted to move beyond tidy classroom CSVs and learn how computation meets messy physical sensor histories.",
+      "I wanted to work with a real industrial dataset instead of clean classroom CSVs and see how Python and NumPy handle noisy time-series logs.",
     technicalDecisions: [
       {
-        decision: "Starting with raw NumPy arrays and explicit boolean masks",
-        rationale: "Working directly with array shapes and shut-in masks keeps every assumption transparent.",
-        tradeoffs: "Requires more explicit indexing upfront, yet prevents silent distortion.",
+        decision: "Using raw NumPy arrays and explicit boolean masks",
+        rationale: "Working directly with array shapes and shut-in masks keeps every filtering rule easy to trace.",
+        tradeoffs: "Takes more explicit indexing upfront, but avoids silent distortion in averages.",
       },
     ],
     architecture: {
       summary:
-        "Raw daily CSV records flow through normalization into vectorized NumPy boolean masks that separate flowing days from shut-ins.",
+        "Daily CSV and Excel logs are cleaned into NumPy arrays, filtered by boolean masks to separate flowing days from shut-ins, and plotted in Streamlit with Plotly.",
       components: [
         {
           name: "Record Reader & Normalizer",
-          purpose: "Loads daily production columns into aligned Python and NumPy structures.",
+          purpose: "Loads daily production columns into aligned Python and NumPy arrays.",
           status: "Working",
         },
         {
@@ -436,9 +436,9 @@ export const PROJECTS: Project[] = [
           status: "Working",
         },
         {
-          name: "Interactive Visualization Layer",
-          purpose: "Planned visual charts for comparing well behavior over time.",
-          status: "Planned",
+          name: "Streamlit & Plotly Dashboard",
+          purpose: "Displays field metrics, cumulative production, VRR tracking, and custom file uploads.",
+          status: "Working",
         },
       ],
     },
@@ -446,24 +446,24 @@ export const PROJECTS: Project[] = [
       working: [
         "Loading daily Volve production logs into structured NumPy arrays.",
         "Boolean filtering to isolate active production days from shut-in periods.",
-        "Streamlit Production Analyzer Dashboard displaying Field Performance Overview metrics (cumulative oil, gas, produced water, water cut, and VRR).",
-        "Interactive Cumulative Production & Water Injection chart, Voidage Replacement Ratio (VRR) tracking, and Default Dataset / Custom CSV & Excel upload.",
+        "Streamlit Production Analyzer Dashboard with Field Performance Overview metrics (cumulative oil, gas, produced water, water cut, and VRR).",
+        "Interactive Cumulative Production & Water Injection chart, VRR tracking, and Default Dataset / Custom CSV & Excel upload.",
       ],
       prototypes: [
-        "Early scripts inspecting oil, gas, and pressure columns over time.",
+        "Jupyter scripts inspecting pressure and oil/gas columns across individual wells.",
       ],
       planned: [
-        "Clean multi-well comparison views and embedded visual plots.",
+        "Well-by-well comparison views in the dashboard.",
       ],
     },
     challengesAndLessons: [
       {
-        challenge: "Zeroes and missing entries that reflect real valve closures rather than missing data.",
-        lesson: "Understanding what the physical system was doing on each day matters before writing any calculation.",
+        challenge: "Zeroes and blank entries caused by real valve closures rather than missing data.",
+        lesson: "Checking what was actually happening in the well on a given day matters before writing any formula.",
       },
     ],
     futureImprovements: [
-      "Document clear data-quality checks and reproducible visual notebooks.",
+      "Add well-level filtering and cleaner data-quality summaries.",
     ],
   },
   {
@@ -472,17 +472,17 @@ export const PROJECTS: Project[] = [
     categoryLabel: "Applied AI",
     subtitle: "Exploring an AI receptionist and local business automation workflow",
     brief:
-      "An experimental automation project pairing a conversational intake concept with a Python backend, Gemini API exploration, and local business lookup via the Google Maps Places API. Some functionality remains in progress.",
+      "An early-stage project exploring an AI receptionist and local business lookup tool using Python, the Gemini API, and the Google Maps Places API. Some parts are still unfinished.",
     domain: "Applied AI",
     role: "Creator & System Designer",
     timeline: "Prototype Phase",
     statusBadge: "Prototype & Architecture",
     statusLabel: "Prototype",
     statusSummary:
-      "Early Python experiments with the Gemini API and Google Maps Places API are working as standalone scripts. Full end-to-end receptionist UI and automation remain unfinished.",
+      "The Python scripts for Gemini intent extraction and Google Maps Places lookups work on their own. The receptionist UI and end-to-end scheduling flow are not built yet.",
     technologies: [
       { name: "Python", role: "Backend scripting & API calls" },
-      { name: "Gemini API", role: "Conversational intent exploration" },
+      { name: "Gemini API", role: "Conversational intent parsing" },
       { name: "Google Maps Places API", role: "Business discovery & lead lookup" },
       { name: "Conversational UI", role: "Planned client intake interface" },
     ],
@@ -490,28 +490,28 @@ export const PROJECTS: Project[] = [
       visibilityNote: "Private / Local exploration",
     },
     highlights: [
-      "Uses Google Maps Places API in Python to look up real local business records.",
-      "Explores Gemini prompts for structured responses instead of unguided chat.",
-      "Clearly separates working API scripts from unfinished UI and scheduling flows.",
+      "Queries real local business details in Python through the Google Maps Places API.",
+      "Uses Gemini prompts to extract structured inquiry fields instead of free-form chat.",
+      "Currently split into standalone backend scripts while the web UI is still planned.",
     ],
     problemStatement:
-      "Small businesses spend hours answering repetitive customer inquiries and gathering local leads, while unguided AI chatbots risk inventing details.",
+      "Small businesses spend a lot of time answering repetitive customer messages and looking up local leads, while unguided chatbots can make up wrong details.",
     motivation:
-      "I wanted to see how Gemini could handle visitor intent cleanly while relying on authoritative APIs for factual business information.",
+      "I wanted to test separating intent parsing (with Gemini) from factual lookups (with Google Maps Places) so the system does not guess business information.",
     technicalDecisions: [
       {
         decision: "Separating Gemini intent parsing from Google Places API lookups",
-        rationale: "The language model interprets what a visitor needs while Google Places supplies verified addresses and business details.",
-        tradeoffs: "More modular wiring required, yet far safer against hallucinated facts.",
+        rationale: "The language model extracts what the user is asking for, while Google Places returns verified addresses and business listings.",
+        tradeoffs: "Requires more modular wiring, but prevents hallucinated business details.",
       },
     ],
     architecture: {
       summary:
-        "A modular Python flow where conversational text is interpreted with Gemini, checked in Python, and paired with Google Maps Places API lookups.",
+        "A modular Python workflow where incoming messages are parsed with Gemini, validated in Python, and paired with Google Maps Places API lookups.",
       components: [
         {
           name: "Gemini Intent Experiments",
-          purpose: "Explores extracting structured inquiry fields from natural messages.",
+          purpose: "Extracts structured inquiry fields from sample customer messages.",
           status: "Working",
         },
         {
@@ -521,7 +521,7 @@ export const PROJECTS: Project[] = [
         },
         {
           name: "Live Receptionist Interface",
-          purpose: "Client-facing conversational UI and scheduling handoff.",
+          purpose: "Client-facing chat UI and appointment handoff.",
           status: "Planned",
         },
       ],
@@ -529,23 +529,23 @@ export const PROJECTS: Project[] = [
     implementationStatus: {
       working: [
         "Python scripts querying the Google Maps Places API for business leads.",
-        "Gemini API exploration extracting structured intent from sample messages.",
+        "Gemini API script extracting structured intent from sample messages.",
       ],
       prototypes: [
-        "Early Python backend routing drafts linking prompts and lookup steps.",
+        "Early Python routing connecting prompt parsing and lookup steps.",
       ],
       planned: [
-        "Full conversational web interface and automated appointment handoff.",
+        "Web chat interface and automated appointment handoff.",
       ],
     },
     challengesAndLessons: [
       {
-        challenge: "Preventing language models from guessing factual business details.",
-        lesson: "Separating intent understanding from authoritative API lookups keeps automation trustworthy.",
+        challenge: "Stopping language models from guessing factual business details.",
+        lesson: "Keeping intent parsing separate from real API lookups keeps outputs reliable.",
       },
     ],
     futureImprovements: [
-      "Connect the Python backend to a lightweight conversational web interface.",
+      "Connect the Python scripts to a simple web chat interface.",
     ],
   },
 ];

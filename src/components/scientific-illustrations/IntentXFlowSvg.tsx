@@ -41,7 +41,7 @@ export const IntentXFlowSvg: React.FC = () => {
     <div className="relative w-full aspect-[16/10] bg-paper-creamy/65 border border-ink/15 rounded-sm p-4 shadow-paper-sm overflow-hidden">
       <div className="flex items-center justify-between border-b border-rule/60 pb-2 mb-2 text-xs">
         <span className="font-serif italic text-ink/75">
-          Sketch IV — IntentX: turning natural language into X Layer contract actions
+          Diagram IV: IntentX natural-language to X Layer contract flow
         </span>
         <span className="font-serif italic text-oxide text-[11px]">Click 1–3</span>
       </div>
@@ -116,7 +116,7 @@ export const IntentXFlowSvg: React.FC = () => {
         </text>
 
         <text x="400" y="365" textAnchor="middle" fontFamily="var(--font-cormorant)" fontStyle="italic" fontSize="14" fill="#57534A">
-          BuildX AI Season Hackathon (2026) — Technical Lead
+          BuildX AI Season Hackathon (2026) · Technical Lead
         </text>
       </svg>
 

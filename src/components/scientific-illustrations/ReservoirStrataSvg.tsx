@@ -21,7 +21,7 @@ const VOLVE_HOTSPOTS: HotspotItem[] = [
     title: "Downhole Pressure Gauge",
     code: "Borehole · Telemetry",
     annotation:
-      "Records deep pressure and temperature inside the well casing—useful for telling real flowing days apart from quiet shut-in tests.",
+      "Records pressure and temperature inside the well casing, which helps separate flowing days from shut-in periods.",
   },
   {
     id: "reservoir-sand",
@@ -41,7 +41,7 @@ export const ReservoirStrataSvg: React.FC = () => {
     <div className="relative w-full aspect-[16/10] bg-paper-creamy/65 border border-ink/15 rounded-sm p-4 shadow-paper-sm overflow-hidden">
       <div className="flex items-center justify-between border-b border-rule/60 pb-2 mb-2 text-xs">
         <span className="font-serif italic text-ink/75">
-          Sketch I — Subsea well path and sensor points in the Volve field
+          Diagram I: Subsea well path and sensor points in the Volve field
         </span>
         <span className="font-serif italic text-oxide text-[11px]">Click 1–3</span>
       </div>

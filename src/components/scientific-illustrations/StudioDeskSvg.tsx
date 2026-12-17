@@ -9,28 +9,28 @@ const STUDIO_HOTSPOTS: HotspotItem[] = [
     id: "monogram-study",
     x: 50,
     y: 35,
-    title: "Personal Monogram & Study",
-    code: "Note i · Studio",
+    title: "Overview",
+    code: "Note i",
     annotation:
-      "A quiet space for Esewi Osarugue Sandra’s software work, datasets, and questions—shaped more like a personal notebook than a formal showcase.",
+      "Software projects, hackathon builds, and technical notes by Esewi Osarugue Sandra.",
   },
   {
     id: "botanical-craft",
     x: 25,
     y: 62,
-    title: "Organic Curiosity",
-    code: "Note ii · Rhythm",
+    title: "Data & Testing",
+    code: "Note ii",
     annotation:
-      "Good engineering grows patiently: noticing patterns in noisy data, refining small details, and letting ideas mature without rushing.",
+      "Working with real datasets like Volve and testing live web apps with Playwright and Passmark.",
   },
   {
     id: "orbital-systems",
     x: 76,
     y: 66,
-    title: "Systems & Geometry",
-    code: "Note iii · Craft",
+    title: "Web & AI Systems",
+    code: "Note iii",
     annotation:
-      "From spaced-repetition algorithms in Synapse to Python exploration on the Volve dataset, every piece here aims to be clear and useful.",
+      "Full-stack Next.js applications like Synapse and Gemini-powered tools like IntentX and SandyDesk.",
   },
 ];
 
@@ -316,7 +316,7 @@ export const StudioDeskSvg: React.FC = () => {
 
       {/* Whisper caption underneath */}
       <p className="mt-3 text-center font-serif italic text-xs text-ink/60">
-        Click the numbered notes (1–3) on the sketch to read a brief margin note.
+        Click the numbered points (1–3) on the illustration to read a note.
       </p>
     </div>
   );

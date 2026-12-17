@@ -12,7 +12,7 @@ const SYNAPSE_HOTSPOTS: HotspotItem[] = [
     title: "Without Review",
     code: "Curve A · Forgetting",
     annotation:
-      "Left untouched, newly learned details fade steep and fast within the first couple of days.",
+      "Without review, newly learned material drops off quickly in the first few days.",
   },
   {
     id: "reinforce-node-1",
@@ -41,7 +41,7 @@ export const SynapticLatticeSvg: React.FC = () => {
     <div className="relative w-full aspect-[16/10] bg-paper-creamy/65 border border-ink/15 rounded-sm p-4 shadow-paper-sm overflow-hidden">
       <div className="flex items-center justify-between border-b border-rule/60 pb-2 mb-2 text-xs">
         <span className="font-serif italic text-ink/75">
-          Sketch II — How SM-2 intervals soften the forgetting curve over time
+          Diagram II: How SM-2 intervals slow down forgetting over time
         </span>
         <span className="font-serif italic text-oxide text-[11px]">Click 1–3</span>
       </div>

@@ -102,7 +102,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="mt-12 pt-6 border-t border-rule/60 flex flex-col sm:flex-row items-center justify-between text-xs font-sans text-ink/55 gap-3">
-          <span>© {new Date().getFullYear()} {PROFILE_DATA.name}. Crafted with care.</span>
+          <span>© {new Date().getFullYear()} {PROFILE_DATA.fullName}.</span>
           <span className="font-serif italic">{PROFILE_DATA.location}</span>
         </div>
       </div>

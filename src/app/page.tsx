@@ -71,10 +71,10 @@ export default function HomePage() {
 
             <HeroItem className="pt-3 max-w-lg">
               <MarginaliaNote
-                code="A quiet note"
-                title="What lives in this space"
-                summary="Works in progress, honest experiments, and notes along the way."
-                details="Rather than polishing away what is unfinished, I keep this portfolio like an open studio journal—showing what works today, what is still being explored, and the questions behind each build."
+                code="Note"
+                title="About this site"
+                summary="Finished projects, hackathon builds, and work in progress."
+                details="This site tracks both shipped projects and things I am still building, with notes on what currently works and what is left to do."
               />
             </HeroItem>
           </HeroStagger>
@@ -103,7 +103,7 @@ export default function HomePage() {
                 Projects &amp; Ongoing Studies
               </h2>
               <p className="text-sm text-ink/65 font-sans max-w-xl">
-                Software, datasets, and prototypes I am actively building and learning from.
+                Web apps, hackathon builds, data scripts, and experiments I have been working on.
               </p>
             </div>
             <Link
@@ -131,13 +131,13 @@ export default function HomePage() {
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-4 space-y-2">
             <span className="font-serif italic text-sm text-olive block">
-              Curiosities
+              Focus Areas
             </span>
             <h2 className="font-serif text-3xl text-ink font-normal">
-              What draws my attention
+              What I work on
             </h2>
             <p className="text-sm text-ink/70 font-sans leading-relaxed">
-              The areas I keep returning to across my Computer Engineering studies at UNIBEN and personal projects.
+              The topics I spend most of my time on across school and personal projects.
             </p>
           </div>
 
@@ -173,13 +173,13 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5">
               <span className="font-serif italic text-sm text-oxide block">
-                Writing &amp; Reflections
+                Notes
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl text-ink font-normal">
                 From the Notebook
               </h2>
               <p className="text-sm text-ink/65 font-sans">
-                Short essays on algorithms, data hygiene, and designing calmer software.
+                Short write-ups on algorithms, data cleaning, and building with AI APIs.
               </p>
             </div>
             <Link
@@ -216,7 +216,7 @@ export default function HomePage() {
                     href="/notebook"
                     className="text-oxide hover:underline inline-flex items-center gap-1 font-medium"
                   >
-                    Read essay <ArrowUpRight className="w-3 h-3" />
+                    Read note <ArrowUpRight className="w-3 h-3" />
                   </Link>
                 </div>
               </article>
@@ -234,13 +234,13 @@ export default function HomePage() {
           <div className="bg-paper-creamy/55 border border-ink/12 rounded-sm p-8 sm:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-8 space-y-3">
               <span className="font-serif italic text-sm text-olive block">
-                Background &amp; Conversation
+                About &amp; Contact
               </span>
               <h2 className="font-serif text-3xl text-ink font-normal">
-                Learning in Benin City, open to thoughtful work
+                Based in Benin City, open to new projects and roles
               </h2>
               <p className="text-sm sm:text-base text-ink/75 font-sans leading-relaxed">
-                Currently studying Computer Engineering at the University of Benin (UNIBEN). If you would like to exchange ideas, collaborate on a project, or talk about opportunities, I would love to hear from you.
+                I am a final-year Computer Engineering student at the University of Benin (UNIBEN). If you want to talk about software engineering, applied AI, or a project idea, feel free to reach out.
               </p>
             </div>
 
