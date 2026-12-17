@@ -2,16 +2,17 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { PROFILE_DATA } from "@/data/profile";
 import { TechnicalBadge } from "@/components/ui/TechnicalBadge";
-import { ScrollReveal } from "@/components/ui/MotionPrimitives";
+import { ScrollReveal, HeroStagger, HeroItem } from "@/components/ui/MotionPrimitives";
 import { GraduationCap, Briefcase, Award, Users, Compass, ArrowUpRight } from "lucide-react";
 
 export default function AboutPage() {
   const [activeSkillCat, setActiveSkillCat] = useState<string>(
     PROFILE_DATA.skills[0].category
   );
+  const prefersReduced = useReducedMotion();
 
   const selectedCategoryData =
     PROFILE_DATA.skills.find((c) => c.category === activeSkillCat) ||
@@ -21,28 +22,59 @@ export default function AboutPage() {
     <div className="max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-20">
       {/* Header with Personal Portrait / Monogram Space */}
       <header className="border-b border-rule/70 pb-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-        <div className="md:col-span-8 space-y-4">
-          <span className="font-serif italic text-sm text-oxide block">
-            About Me
-          </span>
-          <h1 className="font-serif text-4xl sm:text-5xl text-ink font-normal tracking-tight">
-            {PROFILE_DATA.fullName}
-          </h1>
-          <p className="font-serif text-xl sm:text-2xl text-ink/75 italic">
-            {PROFILE_DATA.degree} · {PROFILE_DATA.universityFull} ({PROFILE_DATA.university})
-          </p>
-          <p className="text-sm sm:text-base text-ink/75 font-sans leading-relaxed max-w-2xl">
-            {PROFILE_DATA.bio.summary}
-          </p>
-          <p className="text-sm text-oxide font-sans leading-relaxed max-w-2xl">
-            {PROFILE_DATA.seekingNote}
-          </p>
-        </div>
+        <HeroStagger className="md:col-span-8 space-y-4">
+          <HeroItem>
+            <span className="font-serif italic text-sm text-oxide block">
+              About Me
+            </span>
+          </HeroItem>
+          <HeroItem className="space-y-4">
+            <h1 className="font-serif text-4xl sm:text-5xl text-ink font-normal tracking-tight">
+              {PROFILE_DATA.fullName}
+            </h1>
+            <p className="font-serif text-xl sm:text-2xl text-ink/75 italic">
+              {PROFILE_DATA.degree} · {PROFILE_DATA.universityFull} ({PROFILE_DATA.university})
+            </p>
+          </HeroItem>
+          <HeroItem>
+            <p className="text-sm sm:text-base text-ink/75 font-sans leading-relaxed max-w-2xl">
+              {PROFILE_DATA.bio.summary}
+            </p>
+          </HeroItem>
+          <HeroItem>
+            <p className="text-sm text-oxide font-sans leading-relaxed max-w-2xl">
+              {PROFILE_DATA.seekingNote}
+            </p>
+          </HeroItem>
+        </HeroStagger>
 
         {/* Soft Arched Monogram Medallion */}
         <div className="md:col-span-4 flex justify-center md:justify-end">
-          <figure className="w-52 h-64 bg-paper-creamy/75 border border-ink/15 rounded-t-full rounded-b-sm p-5 flex flex-col items-center justify-center text-center shadow-paper-sm space-y-2">
-            <div className="w-24 h-24 rounded-full border border-oxide/40 bg-paper-archive flex items-center justify-center">
+          <motion.figure
+            initial={prefersReduced ? undefined : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={prefersReduced ? undefined : { y: -4 }}
+            className="w-52 h-64 bg-paper-creamy/75 border border-ink/15 rounded-t-full rounded-b-sm p-5 flex flex-col items-center justify-center text-center shadow-paper-sm space-y-2 transition-shadow hover:shadow-paper-md"
+          >
+            <div className="relative w-24 h-24 rounded-full border border-oxide/40 bg-paper-archive flex items-center justify-center">
+              <motion.svg
+                viewBox="0 0 112 112"
+                fill="none"
+                aria-hidden="true"
+                className="absolute -inset-2 w-[calc(100%+16px)] h-[calc(100%+16px)] pointer-events-none"
+                animate={prefersReduced ? undefined : { rotate: 360 }}
+                transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
+              >
+                <circle
+                  cx="56"
+                  cy="56"
+                  r="52"
+                  stroke="rgba(119,125,96,0.45)"
+                  strokeWidth="1"
+                  strokeDasharray="4 4"
+                />
+              </motion.svg>
               <span className="font-serif italic text-3xl text-ink">E.S.</span>
             </div>
             <figcaption className="font-serif italic text-xs text-ink/60 pt-2 leading-relaxed">
@@ -51,7 +83,7 @@ export default function AboutPage() {
                 Computer Engineering · UNIBEN
               </span>
             </figcaption>
-          </figure>
+          </motion.figure>
         </div>
       </header>
 
@@ -303,9 +335,11 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {PROFILE_DATA.leadershipAndTraining.map((item, idx) => (
-              <div
+              <motion.div
                 key={idx}
-                className="bg-paper-creamy/65 border border-ink/12 p-6 space-y-2 rounded-sm"
+                whileHover={prefersReduced ? undefined : { y: -2 }}
+                transition={{ duration: 0.2 }}
+                className="bg-paper-creamy/65 border border-ink/12 p-6 space-y-2 rounded-sm transition-shadow hover:shadow-paper-sm"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 font-serif text-xl text-ink font-medium">
@@ -328,7 +362,7 @@ export default function AboutPage() {
                     {item.period}
                   </p>
                 )}
-              </div>
+              </motion.div>
             ))}
           </div>
         </section>

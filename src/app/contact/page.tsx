@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { PROFILE_DATA } from "@/data/profile";
 import {
   Send,
@@ -109,7 +110,12 @@ export default function ContactPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         {/* Direct Links */}
-        <div className="lg:col-span-5 space-y-6">
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-5 space-y-6"
+        >
           <div className="bg-paper-creamy/65 border border-ink/12 rounded-sm p-6 space-y-5">
             <h2 className="font-serif text-2xl text-ink font-normal border-b border-rule/60 pb-2.5">
               Where to find me
@@ -221,10 +227,15 @@ export default function ContactPage() {
               Write your note here to open a prefilled draft in Gmail, copy the message to any email app, or reach out directly via the links above.
             </p>
           </div>
-        </div>
+        </motion.div>
 
         {/* Form */}
-        <div className="lg:col-span-7 bg-paper-creamy/75 border border-ink/12 rounded-sm p-6 sm:p-10 shadow-paper-sm">
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-7 bg-paper-creamy/75 border border-ink/12 rounded-sm p-6 sm:p-10 shadow-paper-sm"
+        >
           <h2 className="font-serif text-3xl text-ink font-normal mb-1.5">
             Write a note
           </h2>
@@ -326,53 +337,61 @@ export default function ContactPage() {
             </button>
           </form>
 
-          {status === "validated" && (
-            <div className="mt-6 p-5 bg-olive-faint/55 border border-olive-border/60 rounded-sm space-y-3.5">
-              <div className="flex items-center gap-2 font-sans text-xs text-olive font-medium">
-                <CheckCircle2 className="w-4 h-4" />
-                <span>Ready to send</span>
-              </div>
-              <p className="text-xs font-sans text-ink/75 leading-relaxed">
-                Your note is formatted and ready. Open it in Gmail, copy the full message, or launch your default mail app to send it to {PROFILE_DATA.contact.email}.
-              </p>
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <a
-                  href={gmailComposeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-olive text-paper-archive font-sans text-xs rounded-sm hover:bg-olive-hover transition-colors"
-                >
-                  <Mail className="w-3.5 h-3.5" />
-                  <span>Open in Gmail</span>
-                  <ExternalLink className="w-3 h-3 opacity-80" />
-                </a>
-                <button
-                  type="button"
-                  onClick={handleCopyDraft}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-paper-creamy text-ink border border-ink/20 hover:border-oxide font-sans text-xs rounded-sm transition-colors"
-                >
-                  {copiedDraft ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-olive" />
-                      <span className="text-olive font-medium">Copied!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>Copy Message</span>
-                    </>
-                  )}
-                </button>
-                <a
-                  href={mailtoUrl}
-                  className="text-xs font-sans text-ink/65 hover:text-oxide underline underline-offset-2"
-                >
-                  Default mail app
-                </a>
-              </div>
-            </div>
-          )}
-        </div>
+          <AnimatePresence>
+            {status === "validated" && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-6 p-5 bg-olive-faint/55 border border-olive-border/60 rounded-sm space-y-3.5"
+              >
+                <div className="flex items-center gap-2 font-sans text-xs text-olive font-medium">
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>Ready to send</span>
+                </div>
+                <p className="text-xs font-sans text-ink/75 leading-relaxed">
+                  Your note is formatted and ready. Open it in Gmail, copy the full message, or launch your default mail app to send it to {PROFILE_DATA.contact.email}.
+                </p>
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href={gmailComposeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-olive text-paper-archive font-sans text-xs rounded-sm hover:bg-olive-hover transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5" />
+                    <span>Open in Gmail</span>
+                    <ExternalLink className="w-3 h-3 opacity-80" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyDraft}
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-paper-creamy text-ink border border-ink/20 hover:border-oxide font-sans text-xs rounded-sm transition-colors"
+                  >
+                    {copiedDraft ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-olive" />
+                        <span className="text-olive font-medium">Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>Copy Message</span>
+                      </>
+                    )}
+                  </button>
+                  <a
+                    href={mailtoUrl}
+                    className="text-xs font-sans text-ink/65 hover:text-oxide underline underline-offset-2"
+                  >
+                    Default mail app
+                  </a>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </div>
   );

@@ -113,7 +113,8 @@ export const ReservoirStrataSvg: React.FC = () => {
           strokeWidth="2.2"
           fill="none"
           initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 1.8, ease: "easeInOut" }}
         />
         <path

@@ -44,20 +44,30 @@ export default function NotebookPage() {
 
         {/* Soft Category Pills */}
         <div className="flex flex-wrap items-center gap-2 pt-2">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setActiveCategory(cat)}
-              className={`font-sans text-xs px-4 py-1.5 rounded-full border transition-all ${
-                activeCategory === cat
-                  ? "bg-ink text-paper-archive border-ink font-medium"
-                  : "bg-paper-creamy/60 text-ink/75 border-ink/15 hover:border-ink/40"
-              }`}
-            >
-              {cat === "ALL" ? "All Notes" : cat}
-            </button>
-          ))}
+          {categories.map((cat) => {
+            const isActive = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                className={`relative font-sans text-xs px-4 py-1.5 rounded-full border transition-colors ${
+                  isActive
+                    ? "text-paper-archive border-ink font-medium"
+                    : "bg-paper-creamy/60 text-ink/75 border-ink/15 hover:border-ink/40"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="notebook-filter-pill"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-ink -z-10"
+                  />
+                )}
+                <span className="relative z-10">{cat === "ALL" ? "All Notes" : cat}</span>
+              </button>
+            );
+          })}
         </div>
       </header>
 

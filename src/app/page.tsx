@@ -13,6 +13,8 @@ import {
   HeroStagger,
   HeroItem,
   InkRule,
+  StaggerList,
+  StaggerItem,
 } from "@/components/ui/MotionPrimitives";
 
 export default function HomePage() {
@@ -141,9 +143,9 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="lg:col-span-8 divide-y divide-rule/60">
+          <StaggerList className="lg:col-span-8 divide-y divide-rule/60">
             {PROFILE_DATA.interests.map((interest, idx) => (
-              <div
+              <StaggerItem
                 key={interest.title}
                 className="py-4 first:pt-0 last:pb-0 flex items-baseline gap-5"
               >
@@ -158,9 +160,9 @@ export default function HomePage() {
                     {interest.note}
                   </p>
                 </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerList>
         </section>
       </ScrollReveal>
 
@@ -191,37 +193,36 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
+          <StaggerList className="grid grid-cols-1 lg:grid-cols-3 gap-7">
             {NOTEBOOK_ENTRIES.map((entry) => (
-              <article
-                key={entry.slug}
-                className="bg-paper-creamy/55 border border-ink/12 hover:border-oxide/40 rounded-sm p-7 flex flex-col justify-between transition-colors shadow-paper-sm"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs font-serif italic text-ink/55">
-                    <span className="text-oxide">{entry.entryNo}</span>
-                    <span>{entry.readTime}</span>
+              <StaggerItem key={entry.slug} className="h-full">
+                <article className="h-full bg-paper-creamy/55 border border-ink/12 hover:border-oxide/40 hover:-translate-y-1 rounded-sm p-7 flex flex-col justify-between transition-all duration-300 shadow-paper-sm hover:shadow-paper-md">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between text-xs font-serif italic text-ink/55">
+                      <span className="text-oxide">{entry.entryNo}</span>
+                      <span>{entry.readTime}</span>
+                    </div>
+                    <h3 className="font-serif text-xl sm:text-2xl font-medium text-ink leading-snug hover:text-oxide transition-colors">
+                      <Link href="/notebook">{entry.title}</Link>
+                    </h3>
+                    <p className="text-sm text-ink/75 font-sans leading-relaxed line-clamp-3">
+                      {entry.abstract}
+                    </p>
                   </div>
-                  <h3 className="font-serif text-xl sm:text-2xl font-medium text-ink leading-snug hover:text-oxide transition-colors">
-                    <Link href="/notebook">{entry.title}</Link>
-                  </h3>
-                  <p className="text-sm text-ink/75 font-sans leading-relaxed line-clamp-3">
-                    {entry.abstract}
-                  </p>
-                </div>
 
-                <div className="pt-5 border-t border-rule/60 mt-6 flex items-center justify-between text-xs font-sans text-ink/55">
-                  <span>{entry.date}</span>
-                  <Link
-                    href="/notebook"
-                    className="text-oxide hover:underline inline-flex items-center gap-1 font-medium"
-                  >
-                    Read note <ArrowUpRight className="w-3 h-3" />
-                  </Link>
-                </div>
-              </article>
+                  <div className="pt-5 border-t border-rule/60 mt-6 flex items-center justify-between text-xs font-sans text-ink/55">
+                    <span>{entry.date}</span>
+                    <Link
+                      href="/notebook"
+                      className="text-oxide hover:underline inline-flex items-center gap-1 font-medium"
+                    >
+                      Read note <ArrowUpRight className="w-3 h-3" />
+                    </Link>
+                  </div>
+                </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerList>
         </section>
       </ScrollReveal>
 

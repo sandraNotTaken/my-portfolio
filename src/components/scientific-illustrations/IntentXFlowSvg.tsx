@@ -75,7 +75,8 @@ export const IntentXFlowSvg: React.FC = () => {
           stroke="rgba(41,40,32,0.5)"
           strokeWidth="1.2"
           initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.7 }}
         />
 
@@ -99,7 +100,8 @@ export const IntentXFlowSvg: React.FC = () => {
           stroke="#777D60"
           strokeWidth="1.2"
           initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.7, delay: 0.3 }}
         />
 

@@ -94,7 +94,8 @@ export const SynapticLatticeSvg: React.FC = () => {
           strokeDasharray="4 4"
           fill="none"
           initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 1.5 }}
         />
         <text x="150" y="348" fontFamily="var(--font-cormorant)" fontStyle="italic" fontSize="13" fill="#A65F43">
@@ -112,7 +113,8 @@ export const SynapticLatticeSvg: React.FC = () => {
           strokeWidth="1.5"
           fill="none"
           initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 1.6, delay: 0.25 }}
         />
 
@@ -127,7 +129,8 @@ export const SynapticLatticeSvg: React.FC = () => {
           strokeWidth="1.5"
           fill="none"
           initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 1.6, delay: 0.5 }}
         />
 
@@ -142,7 +145,8 @@ export const SynapticLatticeSvg: React.FC = () => {
           strokeWidth="1.5"
           fill="none"
           initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 1.6, delay: 0.75 }}
         />
 

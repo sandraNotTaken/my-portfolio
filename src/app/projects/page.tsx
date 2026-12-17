@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { PROJECTS } from "@/data/projects";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { Search } from "lucide-react";
@@ -47,20 +48,30 @@ export default function ProjectsPage() {
       {/* Calm Filter & Search Row */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-5">
         <div className="flex flex-wrap items-center gap-2">
-          {categories.map((cat) => (
-            <button
-              key={cat.value}
-              type="button"
-              onClick={() => setActiveFilter(cat.value)}
-              className={`font-sans text-xs px-4 py-1.5 rounded-full border transition-all ${
-                activeFilter === cat.value
-                  ? "bg-ink text-paper-archive border-ink font-medium"
-                  : "bg-paper-creamy/60 text-ink/75 border-ink/15 hover:border-ink/40"
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
+          {categories.map((cat) => {
+            const isActive = activeFilter === cat.value;
+            return (
+              <button
+                key={cat.value}
+                type="button"
+                onClick={() => setActiveFilter(cat.value)}
+                className={`relative font-sans text-xs px-4 py-1.5 rounded-full border transition-colors ${
+                  isActive
+                    ? "text-paper-archive border-ink font-medium"
+                    : "bg-paper-creamy/60 text-ink/75 border-ink/15 hover:border-ink/40"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="projects-filter-pill"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-ink -z-10"
+                  />
+                )}
+                <span className="relative z-10">{cat.label}</span>
+              </button>
+            );
+          })}
         </div>
 
         <div className="relative w-full md:w-72">
@@ -78,11 +89,11 @@ export default function ProjectsPage() {
 
       {/* Projects Grid */}
       {filteredProjects.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {filteredProjects.map((project, idx) => (
             <ProjectCard key={project.slug} project={project} index={idx} />
           ))}
-        </div>
+        </motion.div>
       ) : (
         <div className="text-center py-16 border border-dashed border-ink/20 bg-paper-creamy/40 rounded-sm p-8">
           <p className="font-serif text-2xl text-ink">Nothing matched that filter.</p>

@@ -33,12 +33,13 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
   return (
     <motion.article
+      layout
       initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.55, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ y: -3 }}
-      className={`group relative bg-paper-creamy/65 hover:bg-paper-creamy border border-ink/12 hover:border-oxide/45 rounded-sm p-7 sm:p-8 transition-all duration-300 shadow-paper-sm hover:shadow-paper-md flex flex-col justify-between ${
+      transition={{ duration: 0.5, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={{ y: -4 }}
+      className={`group relative bg-paper-creamy/65 hover:bg-paper-creamy border border-ink/12 hover:border-oxide/45 rounded-sm p-7 sm:p-8 transition-colors duration-300 shadow-paper-sm hover:shadow-paper-md flex flex-col justify-between ${
         featured ? "md:col-span-2" : ""
       }`}
     >

@@ -3,9 +3,10 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ReadingProgressBar } from "@/components/ui/MotionPrimitives";
 
 const NAV_ITEMS = [
   { href: "/", label: "Home" },
@@ -83,36 +84,46 @@ export const Header: React.FC = () => {
       </div>
 
       {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <nav
-          aria-label="Mobile Navigation"
-          className="md:hidden border-t border-rule/70 bg-paper-creamy/95 backdrop-blur-md px-6 py-5 space-y-1 shadow-paper-md"
-        >
-          {NAV_ITEMS.map((item) => {
-            const isActive =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
+      <AnimatePresence initial={false}>
+        {mobileMenuOpen && (
+          <motion.nav
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            aria-label="Mobile Navigation"
+            className="md:hidden overflow-hidden border-t border-rule/70 bg-paper-creamy/95 backdrop-blur-md px-6 py-5 space-y-1 shadow-paper-md"
+          >
+            {NAV_ITEMS.map((item) => {
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
 
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={cn(
-                  "flex items-center justify-between px-3 py-2.5 rounded-sm font-serif text-lg transition-colors",
-                  isActive
-                    ? "text-oxide italic bg-paper-aged/40"
-                    : "text-ink/80 hover:text-ink hover:bg-paper-aged/25"
-                )}
-              >
-                <span>{item.label}</span>
-                {isActive && <span className="w-1.5 h-1.5 rounded-full bg-oxide" />}
-              </Link>
-            );
-          })}
-        </nav>
-      )}
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={cn(
+                    "flex items-center justify-between px-3 py-2.5 rounded-sm font-serif text-lg transition-colors",
+                    isActive
+                      ? "text-oxide italic bg-paper-aged/40"
+                      : "text-ink/80 hover:text-ink hover:bg-paper-aged/25"
+                  )}
+                >
+                  <span>{item.label}</span>
+                  {isActive && <span className="w-1.5 h-1.5 rounded-full bg-oxide" />}
+                </Link>
+              );
+            })}
+          </motion.nav>
+        )}
+      </AnimatePresence>
+
+      <div className="absolute bottom-0 left-0 right-0 pointer-events-none">
+        <ReadingProgressBar />
+      </div>
     </header>
   );
 };

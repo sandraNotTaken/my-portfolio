@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, useMotionValue, useSpring, type Variants } from "framer-motion";
 import { InteractiveHotspotOverlay, HotspotItem } from "@/components/ui/InteractiveHotspot";
 
 const STUDIO_HOTSPOTS: HotspotItem[] = [
@@ -38,6 +38,25 @@ export const StudioDeskSvg: React.FC = () => {
   const [selectedHotspot, setSelectedHotspot] = useState<string | null>(null);
   const prefersReduced = useReducedMotion();
 
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+  const springRotateX = useSpring(tiltX, { stiffness: 140, damping: 20 });
+  const springRotateY = useSpring(tiltY, { stiffness: 140, damping: 20 });
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (prefersReduced) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    tiltX.set(-py * 7);
+    tiltY.set(px * 7);
+  };
+
+  const handlePointerLeave = () => {
+    tiltX.set(0);
+    tiltY.set(0);
+  };
+
   const drawVariant: Variants = {
     hidden: { pathLength: 0, opacity: 0 },
     visible: (custom: number) => ({
@@ -51,9 +70,22 @@ export const StudioDeskSvg: React.FC = () => {
   };
 
   return (
-    <div className="relative w-full max-w-md mx-auto">
+    <div className="relative w-full max-w-md mx-auto [perspective:1000px]">
       {/* Soft arched studio frame */}
-      <div className="relative aspect-[4/4.6] bg-paper-creamy/65 border border-ink/15 rounded-t-full rounded-b-sm p-6 sm:p-8 shadow-paper-sm overflow-hidden">
+      <motion.div
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        style={
+          prefersReduced
+            ? undefined
+            : {
+                rotateX: springRotateX,
+                rotateY: springRotateY,
+                transformStyle: "preserve-3d",
+              }
+        }
+        className="relative aspect-[4/4.6] bg-paper-creamy/65 border border-ink/15 rounded-t-full rounded-b-sm p-6 sm:p-8 shadow-paper-sm overflow-hidden"
+      >
         <svg
           viewBox="0 0 460 560"
           fill="none"
@@ -98,8 +130,8 @@ export const StudioDeskSvg: React.FC = () => {
             cx="230"
             cy="225"
             r="96"
-            stroke="rgba(119,125,96,0.38)"
-            strokeWidth="0.8"
+            stroke="rgba(119,125,96,0.42)"
+            strokeWidth="0.9"
             strokeDasharray="4 4"
             variants={drawVariant}
             initial="hidden"
@@ -113,7 +145,7 @@ export const StudioDeskSvg: React.FC = () => {
                     transition: {
                       pathLength: { delay: 1.3 * 0.16, duration: 1.9, ease: [0.22, 1, 0.36, 1] },
                       opacity: { delay: 1.3 * 0.16, duration: 0.7 },
-                      rotate: { duration: 48, repeat: Infinity, ease: "linear" },
+                      rotate: { duration: 28, repeat: Infinity, ease: "linear" },
                     },
                   }
             }
@@ -125,12 +157,22 @@ export const StudioDeskSvg: React.FC = () => {
             rx="165"
             ry="68"
             transform="rotate(-18 230 245)"
-            stroke="rgba(166,95,67,0.32)"
+            stroke="rgba(166,95,67,0.34)"
             strokeWidth="0.85"
             variants={drawVariant}
             initial="hidden"
-            animate="visible"
-            custom={1.6}
+            animate={
+              prefersReduced
+                ? "visible"
+                : {
+                    pathLength: 1,
+                    opacity: [0.26, 0.5, 0.26],
+                    transition: {
+                      pathLength: { delay: 1.6 * 0.16, duration: 1.9, ease: [0.22, 1, 0.36, 1] },
+                      opacity: { delay: 1.6 * 0.16, duration: 6, repeat: Infinity, ease: "easeInOut" },
+                    },
+                  }
+            }
           />
 
           {/* Delicate Botanical Olive Sprig sweeping up the left */}
@@ -139,11 +181,11 @@ export const StudioDeskSvg: React.FC = () => {
               prefersReduced
                 ? undefined
                 : {
-                    rotate: [-0.9, 0.9, -0.9],
+                    rotate: [-2.2, 2.2, -2.2],
                   }
             }
             transition={{
-              duration: 7.5,
+              duration: 6.5,
               repeat: Infinity,
               ease: "easeInOut",
             }}
@@ -242,55 +284,62 @@ export const StudioDeskSvg: React.FC = () => {
             custom={1.2}
           />
 
-          {/* Central Monogram Medallion (Portrait / Studio Space) */}
-          <motion.circle
-            cx="230"
-            cy="225"
-            r="56"
-            fill="#FAF6EF"
-            stroke="#292820"
-            strokeWidth="1.1"
-            variants={drawVariant}
-            initial="hidden"
-            animate="visible"
-            custom={1.8}
-          />
-          <motion.circle
-            cx="230"
-            cy="225"
-            r="49"
-            stroke="rgba(166,95,67,0.45)"
-            strokeWidth="0.7"
-            variants={drawVariant}
-            initial="hidden"
-            animate="visible"
-            custom={2}
-          />
+          {/* Central Monogram Medallion with subtle float & hover scale */}
+          <motion.g
+            animate={prefersReduced ? undefined : { y: [0, -3.5, 0] }}
+            transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+            whileHover={prefersReduced ? undefined : { scale: 1.035 }}
+            style={{ transformOrigin: "230px 225px" }}
+          >
+            <motion.circle
+              cx="230"
+              cy="225"
+              r="56"
+              fill="#FAF6EF"
+              stroke="#292820"
+              strokeWidth="1.1"
+              variants={drawVariant}
+              initial="hidden"
+              animate="visible"
+              custom={1.8}
+            />
+            <motion.circle
+              cx="230"
+              cy="225"
+              r="49"
+              stroke="rgba(166,95,67,0.45)"
+              strokeWidth="0.7"
+              variants={drawVariant}
+              initial="hidden"
+              animate="visible"
+              custom={2}
+            />
 
-          {/* Quiet Monogram Typography */}
-          <text
-            x="230"
-            y="233"
-            textAnchor="middle"
-            fontFamily="var(--font-cormorant)"
-            fontStyle="italic"
-            fontSize="36"
-            fill="#292820"
-            letterSpacing="0.04em"
-          >
-            E.S.
-          </text>
-          <text
-            x="230"
-            y="252"
-            textAnchor="middle"
-            fontFamily="var(--font-cormorant)"
-            fontStyle="italic"
-            fontSize="10"
-            fill="#757065"
-          >
-            studio &amp; notes
-          </text>
+            {/* Quiet Monogram Typography */}
+            <text
+              x="230"
+              y="233"
+              textAnchor="middle"
+              fontFamily="var(--font-cormorant)"
+              fontStyle="italic"
+              fontSize="36"
+              fill="#292820"
+              letterSpacing="0.04em"
+            >
+              E.S.
+            </text>
+            <text
+              x="230"
+              y="252"
+              textAnchor="middle"
+              fontFamily="var(--font-cormorant)"
+              fontStyle="italic"
+              fontSize="10"
+              fill="#757065"
+            >
+              studio &amp; notes
+            </text>
+          </motion.g>
 
           {/* Subtle Caption Inside Bottom of Plate */}
           <text
@@ -312,7 +361,7 @@ export const StudioDeskSvg: React.FC = () => {
           activeId={selectedHotspot}
           onSelectHotspot={setSelectedHotspot}
         />
-      </div>
+      </motion.div>
 
       {/* Whisper caption underneath */}
       <p className="mt-3 text-center font-serif italic text-xs text-ink/60">

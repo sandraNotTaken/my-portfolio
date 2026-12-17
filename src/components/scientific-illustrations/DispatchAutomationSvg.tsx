@@ -98,7 +98,8 @@ export const DispatchAutomationSvg: React.FC = () => {
           stroke="rgba(41,40,32,0.5)"
           strokeWidth="1.2"
           initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.7, delay: 0.25 }}
         />
         <polygon points="475,186 483,190 475,194" fill="rgba(41,40,32,0.5)" />
@@ -114,7 +115,8 @@ export const DispatchAutomationSvg: React.FC = () => {
           stroke="rgba(41,40,32,0.4)"
           strokeWidth="1"
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5, delay: 0.4 }}
         />
         <text x="503" y="172" fontFamily="var(--font-cormorant)" fontStyle="italic" fontSize="12" fill="#A65F43">
@@ -134,7 +136,8 @@ export const DispatchAutomationSvg: React.FC = () => {
           strokeWidth="1.3"
           fill="none"
           initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.85, delay: 0.55 }}
         />
         <polygon points="610,336 618,340 610,344" fill="#777D60" />
